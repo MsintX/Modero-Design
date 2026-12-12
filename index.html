@@ -120,8 +120,7 @@ footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:fle
 
 
 /* Canonical button interaction states
-   A fully opaque accent gradient fills the button interior while pressed.
-   Text and border colors stay unchanged; no element scaling is used. */
+   Press feedback fills the button surface; text reverses while the border remains stable. */
 :root {
   --modero-accent-top-rgb:0,120,215;
   --modero-accent-bottom-rgb:0,90,158;
@@ -138,19 +137,23 @@ footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:fle
   initial-value:0;
 }
 
+/* Use a scalable CSS radius rather than a hand-drawn/pixel-shaped corner. */
 button,
 input[type="button"],
 input[type="submit"],
 input[type="reset"],
-.btn,
-.tab {
-  border-radius:7px!important;
+.btn {
+  border-radius:.45em!important;
 }
 
 .btn {
   position:relative;
   isolation:isolate;
   transform:none!important;
+  font-weight:500;
+  -webkit-font-smoothing:auto;
+  -moz-osx-font-smoothing:auto;
+  text-rendering:geometricPrecision;
   --modero-press-top-rgb:var(--modero-accent-top-rgb);
   --modero-press-bottom-rgb:var(--modero-accent-bottom-rgb);
   --modero-press-top-alpha:0;
@@ -165,28 +168,30 @@ input[type="reset"],
   background-clip:padding-box;
   transition:
     --modero-press-top-alpha .14s ease,
-    --modero-press-bottom-alpha .14s ease;
+    --modero-press-bottom-alpha .14s ease,
+    color .14s ease;
 }
 
-/* The gradient is painted as the button background, not a text/border overlay. */
+/* The gradient belongs to the button background, not an overlay on its text. */
 .btn::before {
   content:none!important;
 }
 
-/* Optional subtle hover treatment. */
+/* Keep the hover treatment subtle. */
 .btn:not(.primary):not(:disabled):hover {
   --modero-press-top-alpha:.055;
   --modero-press-bottom-alpha:.03;
 }
 
-/* Secondary button: completely opaque theme-color gradient on press. */
+/* Secondary button: opaque theme gradient and reversed text on press. */
 .btn:not(.primary):not(:disabled):active {
   --modero-press-top-alpha:1;
   --modero-press-bottom-alpha:1;
+  color:#fff!important;
   transform:none!important;
 }
 
-/* Primary button: completely opaque dark-to-light blue gradient on press. */
+/* Primary button: opaque blue gradient; its text is already reversed. */
 .btn.primary {
   --modero-press-top-rgb:0,90,158;
   --modero-press-bottom-rgb:0,120,215;
@@ -194,6 +199,7 @@ input[type="reset"],
 .btn.primary:not(:disabled):active {
   --modero-press-top-alpha:1;
   --modero-press-bottom-alpha:1;
+  color:#fff!important;
   transform:none!important;
 }
 
