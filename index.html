@@ -21,7 +21,11 @@ main{max-width:1440px;margin:0 auto;padding:0 8vw 90px}.introline{display:flex;a
 .tabs{display:flex;gap:6px;border-bottom:1px solid #ccc}.tab{position:relative;padding:12px 17px 14px;border:0;background:transparent;color:#555;font-size:14px}.tab[aria-selected=true]{color:var(--blue);font-weight:650}.tab[aria-selected=true]:after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--blue)}.tab-panel{min-height:74px;padding:18px 2px;color:#444;font-size:14px;line-height:1.6}
 .list{max-width:520px}.list-item{display:flex;align-items:center;gap:15px;min-height:66px;padding:10px 12px;border-bottom:1px solid #e5e5e5}.list-icon{width:38px;height:38px;display:grid;place-items:center;background:#e3f1fb;color:var(--blue);font-size:19px}.list-name{font-size:14px}.list-sub{margin-top:4px;color:#888;font-size:12px}
 .dialog-backdrop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgb(255 255 255 / 82%);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s}.dialog-backdrop.open{opacity:1;visibility:visible}.dialog{width:min(460px,100%);padding:34px 36px 26px;background:#fff;box-shadow:0 14px 48px rgb(0 0 0 / 19%);transform:translateY(16px) scale(.985);transition:transform .24s cubic-bezier(.2,.8,.2,1)}.dialog-backdrop.open .dialog{transform:translateY(0) scale(1)}.dialog h3{margin:0 0 14px;font-size:28px;font-weight:300;letter-spacing:-.04em}.dialog p{margin:0 0 28px;color:#555;font-size:14px;line-height:1.65}.dialog-actions{display:flex;justify-content:flex-end;gap:10px}
-.toast{position:fixed;left:50%;bottom:26px;z-index:30;padding:11px 18px;background:#292929;color:#fff;font-size:13px;opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .18s,transform .18s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast-container{position:fixed;top:12px;right:12px;z-index:100;width:min(360px,calc(100vw - 24px));display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{position:relative;width:100%;min-height:72px;padding:12px 14px;background:var(--blue);color:#fff;border:0;border-radius:9px;box-shadow:1px 1px 2px rgba(0,0,0,.32);font-size:14px;line-height:1.45;text-align:left;opacity:0;transform:translateX(calc(100% + 16px));pointer-events:none;transition:opacity .2s ease-out,transform .32s cubic-bezier(.16,1,.3,1);will-change:transform,opacity}
+.toast.is-visible{opacity:1;transform:translateX(0)}
+.toast.is-leaving{opacity:0;transform:translateX(calc(100% + 16px))}
+@media(prefers-reduced-motion:reduce){.toast{transition:none!important}}
 footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:flex;justify-content:space-between;gap:20px}
 @media(max-width:760px){.masthead{padding:0 22px}.hero{padding:44px 24px 42px;min-height:300px}.hero:after{right:-20px;top:5px;font-size:240px}.hero h1{font-size:58px}.indexbar{padding:0 14px}.indexbar-label{display:none}main{padding:0 24px 65px}.introline{display:block;padding:34px 0 25px}.introline p{margin-top:8px}.component{grid-template-columns:1fr;gap:28px;padding:42px 0}.component-heading h2{max-width:none}.component-heading p{max-width:500px}.stage{gap:24px 18px}.demo-surface{padding:18px}.component-heading{display:grid;grid-template-columns:42px 1fr;column-gap:12px}.number{grid-row:1/3;margin:5px 0}.component-heading h2{grid-column:2}.component-heading p{grid-column:2;margin-top:9px}footer{padding:22px 24px;display:block}footer span{display:block;margin-top:5px}}
 @media(max-width:480px){.stage{grid-template-columns:1fr}.demo.wide{grid-column:auto}.hero h1{font-size:48px}.hero-copy{font-size:14px}}
@@ -150,8 +154,7 @@ textarea.input-control{min-height:108px;resize:vertical}
 .dialog-actions .btn{min-width:82px}
 @media(max-width:560px){.dialog{padding:24px 18px}}
 /* Toast: Square-style notification surface, retaining Modero's existing trigger. */
-.toast{position:fixed;top:12px;right:12px;left:auto;bottom:auto;z-index:100;min-height:72px;width:min(360px,calc(100vw - 24px));padding:12px 14px;background:var(--blue);color:#fff;border:0;border-radius:9px;box-shadow:1px 1px 2px rgba(0,0,0,.32);font-size:14px;line-height:1.45;text-align:left;opacity:0;transform:translateX(calc(100% + 16px));pointer-events:none;transition:opacity .2s ease-out,transform .32s cubic-bezier(.16,1,.3,1)}
-.toast.show{opacity:1;transform:translateX(0)}
+/* Toast stack styling is defined with the component styles above. */
 @media(max-width:560px){.dialog{padding:24px 18px}}
 @media(prefers-reduced-motion:reduce){.btn,.switch,.range,.progress-fill,.modal-backdrop,.dialog,.toast{animation:none!important;transition:none!important}}
 
@@ -334,10 +337,49 @@ input[type="reset"],
 </main>
 <footer><span>MODERO DESIGN</span><span>继承 Metro 的思想，探索自己的表达。</span></footer>
 <div class="modal-backdrop" id="dialog-backdrop" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-description"><h3 id="dialog-title">请确认此操作</h3><p id="dialog-description">这是 Modero 内容对话框的交互示例。你可以在这里呈现重要信息，或让用户在继续之前作出选择。</p><div class="dialog-actions"><button class="btn" id="dialog-cancel">取消</button><button class="btn primary" id="dialog-confirm">继续</button></div></section></div>
-<div class="toast" id="toast" role="status" aria-live="polite">操作已完成</div>
+<div class="toast-container" id="toast-container" aria-live="polite" aria-relevant="additions"><div class="toast" role="status">操作已完成</div></div>
 <script>
-const toast=document.getElementById('toast');let toastTimer;
-function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1900)}
+const toastContainer=document.getElementById('toast-container');
+function animateToastShifts(previousPositions){
+  toastContainer.querySelectorAll('.toast.is-visible').forEach(item=>{
+    const previousTop=previousPositions.get(item);
+    if(previousTop===undefined)return;
+    const delta=previousTop-item.getBoundingClientRect().top;
+    if(Math.abs(delta)<1)return;
+    item.animate(
+      [{transform:'translateX(0) translateY('+delta+'px)'},{transform:'translateX(0) translateY(0)'}],
+      {duration:340,easing:'cubic-bezier(.16,1,.3,1)'}
+    );
+  });
+}
+function showToast(message,duration=2200){
+  const previousPositions=new Map([...toastContainer.querySelectorAll('.toast.is-visible')].map(item=>[item,item.getBoundingClientRect().top]));
+  const item=document.createElement('div');
+  item.className='toast';
+  item.setAttribute('role','status');
+  item.textContent=message;
+  toastContainer.prepend(item);
+  animateToastShifts(previousPositions);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>item.classList.add('is-visible')));
+  const timer=setTimeout(()=>dismissToast(item),duration);
+  item.dataset.timer=String(timer);
+}
+function dismissToast(item){
+  if(!item.isConnected||item.classList.contains('is-leaving'))return;
+  clearTimeout(Number(item.dataset.timer));
+  item.classList.remove('is-visible');
+  item.classList.add('is-leaving');
+  const finish=()=>{
+    if(!item.isConnected)return;
+    const previousPositions=new Map([...toastContainer.querySelectorAll('.toast.is-visible')].map(node=>[node,node.getBoundingClientRect().top]));
+    item.remove();
+    animateToastShifts(previousPositions);
+  };
+  item.addEventListener('transitionend',event=>{
+    if(event.propertyName==='transform')finish();
+  },{once:true});
+  setTimeout(finish,380);
+}
 document.getElementById('toast-button').addEventListener('click',()=>showToast('操作已完成'));
 const select=document.getElementById('sample-select');select.addEventListener('change',()=>document.getElementById('select-value').textContent='当前选择：'+select.value);
 const searchInput=document.getElementById('search-input');document.getElementById('clear-search').addEventListener('click',()=>{searchInput.value='';searchInput.focus()});
