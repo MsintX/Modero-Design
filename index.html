@@ -3,258 +3,246 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Metro · 隐私设置示例</title>
+<meta name="theme-color" content="#0078d7">
+<title>Modero Design — Controls</title>
 <style>
-  :root {
-    color-scheme: light;
-    --accent: #00a6a6;
-    --accent-dark: #008f91;
-    --ink: #171717;
-    --muted: #333;
-    --switch-width: 48px;
-    --switch-height: 24px;
-  }
-  * { box-sizing: border-box; }
-  html, body { width: 100%; min-height: 100%; margin: 0; }
-  body {
-    background: #fff;
-    color: var(--ink);
-    font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
-    font-weight: 400;
-    -webkit-font-smoothing: antialiased;
-  }
-  .screen {
-    position: relative;
-    min-height: 100vh;
-    padding: clamp(28px, 4.1vw, 66px) clamp(28px, 4.3vw, 72px) 96px;
-    overflow: hidden;
-    border-top: 3px solid #e8f4f4;
-  }
-  .heading {
-    margin: 0;
-    font-size: clamp(25px, 2.45vw, 38px);
-    line-height: 1.2;
-    font-weight: 300;
-    letter-spacing: -.045em;
-  }
-  .intro {
-    max-width: 850px;
-    margin: clamp(20px, 2.6vw, 38px) 0 0;
-    color: #222;
-    font-size: clamp(13px, 1.05vw, 16px);
-    line-height: 1.48;
-    font-weight: 400;
-  }
-  .settings {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: clamp(36px, 6.4vw, 102px);
-    max-width: 1260px;
-    margin-top: clamp(28px, 3.2vw, 50px);
-  }
-  .column { min-width: 0; }
-  .setting { margin: 0 0 clamp(20px, 2.2vw, 34px); }
-  .setting-title {
-    margin: 0 0 3px;
-    font-size: clamp(16px, 1.38vw, 21px);
-    line-height: 1.25;
-    font-weight: 600;
-    letter-spacing: -.025em;
-  }
-  .description {
-    max-width: 620px;
-    margin: 0;
-    font-size: clamp(12px, 1.02vw, 15.5px);
-    line-height: 1.42;
-    color: #222;
-    font-weight: 400;
-  }
-  .switch-line {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: var(--switch-height);
-    margin-top: 9px;
-  }
-  .switch {
-    appearance: none;
-    -webkit-appearance: none;
-    flex: 0 0 var(--switch-width);
-    width: var(--switch-width);
-    height: var(--switch-height);
-    position: relative;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 20px;
-    background: #777;
-    cursor: pointer;
-    outline: none;
-    transition: background-color 150ms ease;
-  }
-  .switch::after {
-    content: "";
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    left: 4px;
-    top: 4px;
-    border-radius: 50%;
-    background: white;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 16%);
-    transition: transform 150ms cubic-bezier(.2,.8,.2,1);
-  }
-  .switch:checked { background: var(--accent); }
-  .switch:checked::after { transform: translateX(24px); }
-  .switch:hover { filter: brightness(.96); }
-  .switch:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
-  .inline-label {
-    font-size: clamp(12px, 1vw, 15px);
-    line-height: 1.3;
-    color: #222;
-    user-select: none;
-    cursor: pointer;
-  }
-  .next {
-    position: fixed;
-    right: clamp(28px, 4.2vw, 68px);
-    bottom: clamp(23px, 3.4vw, 48px);
-    display: grid;
-    place-items: center;
-    width: clamp(76px, 8.4vw, 112px);
-    height: clamp(38px, 4.4vw, 54px);
-    padding: 0;
-    border: 1px solid #555;
-    border-radius: 6px;
-    background: #fff;
-    color: #111;
-    cursor: pointer;
-    transition: background-color 130ms ease, border-color 130ms ease, transform 130ms ease;
-  }
-  .next svg { width: 23px; height: 23px; }
-  .next:hover { background: #f2fbfb; border-color: var(--accent-dark); }
-  .next:active { transform: translateY(1px); background: #e7f7f7; }
-  .next:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .bottom-accent {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 3px;
-    background: linear-gradient(to right, var(--accent) 0 83%, #d5eeee 83% 100%);
-    pointer-events: none;
-  }
-  .toast {
-    position: fixed;
-    left: 50%;
-    bottom: 30px;
-    transform: translate(-50%, 12px);
-    padding: 10px 18px;
-    color: #fff;
-    background: #333;
-    font-size: 14px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 180ms ease, transform 180ms ease;
-  }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
-  @media (max-width: 700px) {
-    .screen { padding-bottom: 100px; }
-    .settings { grid-template-columns: 1fr; row-gap: 0; margin-top: 30px; }
-    .setting { margin-bottom: 25px; }
-    .next { position: sticky; float: right; margin-top: 4px; right: auto; bottom: auto; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-  }
+:root {
+  color-scheme: light;
+  --accent: #0078d7;
+  --accent-hover: #006cc1;
+  --ink: #171717;
+  --muted: #666;
+  --line: #d6d6d6;
+  --surface: #f2f2f2;
+  --font: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--ink); font-family: var(--font); font-weight: 400; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.topbar { height: 48px; display: flex; align-items: center; padding: 0 32px; border-bottom: 1px solid #e5e5e5; gap: 12px; }
+.brand-mark { width: 10px; height: 10px; background: var(--accent); }
+.brand { font-size: 15px; font-weight: 600; letter-spacing: .01em; }
+.topbar-note { margin-left: auto; color: #777; font-size: 12px; }
+.hero { padding: 52px 7.2vw 38px; background: #f7f7f7; }
+.eyebrow { margin: 0 0 9px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(38px, 5vw, 62px); line-height: 1.08; font-weight: 300; letter-spacing: -.045em; }
+.hero p { max-width: 720px; margin: 18px 0 0; color: #444; font-size: 16px; line-height: 1.55; }
+.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: clamp(32px, 5vw, 76px); padding: 42px 7.2vw 100px; }
+.sidebar { position: sticky; top: 24px; align-self: start; }
+.sidebar-label { margin: 0 0 12px; color: #777; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.sidebar a { display: block; padding: 8px 12px; color: #333; text-decoration: none; font-size: 14px; border-left: 2px solid transparent; }
+.sidebar a:hover { color: var(--accent); background: #f5f5f5; }
+.sidebar a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+.content { min-width: 0; max-width: 1040px; }
+.section { padding: 0 0 42px; margin: 0 0 38px; border-bottom: 1px solid #e5e5e5; scroll-margin-top: 24px; }
+.section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 9px; }
+h2 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 300; letter-spacing: -.025em; }
+.section-index { color: var(--accent); font-size: 12px; font-weight: 600; }
+.section-desc { margin: 0 0 25px; color: #666; font-size: 14px; line-height: 1.5; }
+.demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 42px; }
+.demo { min-width: 0; }
+.demo-title { margin: 0 0 13px; font-size: 14px; font-weight: 600; }
+.demo-note { margin: 10px 0 0; color: #777; font-size: 12px; line-height: 1.45; }
+.button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.btn { min-height: 36px; padding: 0 18px; border: 1px solid #777; border-radius: 0; background: transparent; color: #222; font-size: 14px; transition: background .12s ease, border-color .12s ease, color .12s ease; }
+.btn:hover { background: #f1f1f1; }
+.btn:active { background: #e5e5e5; }
+.btn:focus-visible, input:focus-visible, select:focus-visible, .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+.btn.primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
+.btn.primary:active { background: #005a9e; }
+.btn:disabled { opacity: .42; cursor: default; }
+.textbox, .select { width: 100%; height: 38px; padding: 0 10px; border: 1px solid #777; border-radius: 0; background: #fff; color: #222; font-size: 14px; }
+.textbox:hover, .select:hover { border-color: #333; }
+.textbox::placeholder { color: #777; }
+.field-label { display: block; margin-bottom: 7px; color: #333; font-size: 13px; }
+.field-stack { display: grid; gap: 15px; max-width: 390px; }
+.choice-list { display: grid; gap: 13px; }
+.choice { display: flex; align-items: center; gap: 10px; width: fit-content; font-size: 14px; cursor: pointer; }
+.choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.switch-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; font-size: 14px; }
+.switch { appearance: none; width: 44px; height: 22px; position: relative; margin: 0; border: 2px solid #666; border-radius: 0; background: #fff; cursor: pointer; transition: background .14s ease, border-color .14s ease; }
+.switch::after { content: ""; position: absolute; width: 12px; height: 12px; left: 3px; top: 3px; background: #666; transition: transform .14s ease, background .14s ease; }
+.switch:checked { border-color: var(--accent); background: var(--accent); }
+.switch:checked::after { background: #fff; transform: translateX(20px); }
+.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.range { width: min(100%, 330px); accent-color: var(--accent); }
+.range-value { display: inline-block; min-width: 35px; margin-left: 10px; color: #555; font-size: 13px; font-variant-numeric: tabular-nums; }
+.progress { width: min(100%, 330px); height: 4px; background: #ddd; overflow: hidden; }
+.progress-fill { width: 68%; height: 100%; background: var(--accent); }
+.progress.indeterminate { position: relative; }
+.progress.indeterminate .progress-fill { width: 32%; animation: indeterminate 1.5s ease-in-out infinite; }
+@keyframes indeterminate { from { transform: translateX(-110%); } to { transform: translateX(340%); } }
+.tabs { display: flex; gap: 0; border-bottom: 1px solid #ccc; }
+.tab { position: relative; padding: 10px 16px 12px; border: 0; background: transparent; color: #555; font-size: 14px; }
+.tab[aria-selected="true"] { color: var(--accent); font-weight: 600; }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: var(--accent); }
+.tab-panel { padding: 17px 2px; color: #444; font-size: 14px; line-height: 1.5; }
+.sample-list { max-width: 460px; }
+.list-item { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 9px 10px; border-bottom: 1px solid #e5e5e5; }
+.list-icon { width: 32px; height: 32px; display: grid; place-items: center; background: #e5f2fb; color: var(--accent); font-size: 16px; }
+.list-copy { min-width: 0; }
+.list-name { font-size: 14px; }
+.list-sub { margin-top: 2px; color: #777; font-size: 12px; }
+.dialog-backdrop { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgb(255 255 255 / 78%); opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s; }
+.dialog-backdrop.open { opacity: 1; visibility: visible; }
+.dialog { width: min(440px, 100%); padding: 30px 32px 24px; background: #fff; box-shadow: 0 12px 42px rgb(0 0 0 / 20%); transform: translateY(12px) scale(.98); transition: transform .22s cubic-bezier(.2,.8,.2,1); }
+.dialog-backdrop.open .dialog { transform: translateY(0) scale(1); }
+.dialog h3 { margin: 0 0 12px; font-size: 24px; font-weight: 300; }
+.dialog p { margin: 0 0 25px; color: #555; font-size: 14px; line-height: 1.55; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 9px; }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 20; padding: 10px 16px; background: #333; color: #fff; font-size: 13px; opacity: 0; transform: translate(-50%, 10px); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+footer { padding: 20px 7.2vw 28px; border-top: 1px solid #e5e5e5; color: #888; font-size: 12px; }
+@media (max-width: 760px) {
+  .topbar { padding: 0 20px; }
+  .hero { padding: 40px 24px 32px; }
+  .page { grid-template-columns: 1fr; padding: 30px 24px 70px; }
+  .sidebar { position: static; display: flex; overflow-x: auto; gap: 4px; padding-bottom: 8px; }
+  .sidebar-label { display: none; }
+  .sidebar a { flex: 0 0 auto; border-left: 0; border-bottom: 2px solid transparent; }
+  .sidebar a.active { border-bottom-color: var(--accent); }
+  .demo-grid { grid-template-columns: 1fr; gap: 25px; }
+  footer { padding-left: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
 </style>
 </head>
 <body>
-<main class="screen">
-  <h1 class="heading">为你的设备选择隐私设置</h1>
-  <p class="intro">Microsoft 将根据你的选择处理相关信息。请根据你的需要选择设置，然后选择“接受”以保存这些设置。你随时可以更改这些设置。</p>
-
-  <section class="settings" aria-label="隐私设置">
-    <div class="column">
-      <section class="setting">
-        <h2 class="setting-title">位置</h2>
-        <p class="description">获取基于位置的体验，例如天气。允许 Windows 和应用请求你的位置，并允许 Microsoft 使用你的位置信息来改进定位服务。</p>
-        <div class="switch-line">
-          <input class="switch" type="checkbox" id="location" role="switch" checked aria-label="位置">
-        </div>
-      </section>
-
-      <section class="setting">
-        <h2 class="setting-title">诊断数据</h2>
-        <p class="description">发送有关设备的诊断数据，以帮助我们保持 Windows 安全、及时更新并排查问题。诊断数据还可以帮助 Microsoft 改进产品和服务。</p>
-        <div class="switch-line">
-          <input class="switch" type="checkbox" id="diagnostics" role="switch" checked aria-label="发送诊断数据">
-          <label class="inline-label" for="diagnostics">发送诊断数据</label>
-        </div>
-      </section>
-
-      <section class="setting">
-        <h2 class="setting-title">量身定制的体验</h2>
-        <p class="description">允许 Microsoft 根据你的诊断数据提供个性化提示、建议和推荐，以帮助你充分利用 Windows。</p>
-        <div class="switch-line">
-          <input class="switch" type="checkbox" id="tailored" role="switch" checked aria-label="量身定制的体验">
-        </div>
-      </section>
-    </div>
-
-    <div class="column">
-      <section class="setting">
-        <h2 class="setting-title">查找我的设备</h2>
-        <p class="description">打开“查找我的设备”，并使用设备的位置数据，以便在设备丢失时帮助你查找。此功能需要使用 Microsoft 帐户登录到 Windows 才能使用。</p>
-        <div class="switch-line">
-          <input class="switch" type="checkbox" id="find-device" role="switch" checked aria-label="查找我的设备">
-        </div>
-      </section>
-
-      <section class="setting">
-        <h2 class="setting-title">墨迹书写和键入</h2>
-        <p class="description">向 Microsoft 发送墨迹书写和键入数据，以帮助改进 Windows 识别你的手写和键入内容的能力。</p>
-        <div class="switch-line">
-          <input class="switch" type="checkbox" id="inking" role="switch" checked aria-label="墨迹书写和键入">
-        </div>
-      </section>
-
-      <section class="setting">
-        <h2 class="setting-title">广告 ID</h2>
-        <p class="description">应用可以使用广告 ID，以便根据你的活动向你提供更相关的个性化广告。</p>
-        <div class="switch-line">
-          <input class="switch" type="checkbox" id="advertising" role="switch" checked aria-label="广告 ID">
-        </div>
-      </section>
-    </div>
+<header class="topbar">
+  <span class="brand-mark" aria-hidden="true"></span>
+  <span class="brand">MODERO DESIGN</span>
+  <span class="topbar-note">HTML · CSS · JavaScript / Preview</span>
+</header>
+<header class="hero">
+  <p class="eyebrow">Design system / 01</p>
+  <h1>Controls</h1>
+  <p>Metro 风格控件展示。这里不是某个具体应用的界面，而是用于观察、体验和验证 Modero Design 基础控件的交互实验场。</p>
+</header>
+<div class="page">
+  <nav class="sidebar" aria-label="控件目录">
+    <p class="sidebar-label">Components</p>
+    <a class="active" href="#buttons">Buttons</a>
+    <a href="#inputs">Text fields</a>
+    <a href="#choices">Selection</a>
+    <a href="#switches">Toggle</a>
+    <a href="#range">Range & progress</a>
+    <a href="#navigation">Navigation</a>
+    <a href="#dialog-section">ContentDialog</a>
+  </nav>
+  <main class="content">
+    <section class="section" id="buttons">
+      <div class="section-head"><span class="section-index">01</span><h2>Buttons</h2></div>
+      <p class="section-desc">简洁、直接的矩形按钮。强调色只用于主要操作，次要操作保持轻量。</p>
+      <div class="demo-grid">
+        <div class="demo"><h3 class="demo-title">Button styles</h3><div class="button-row"><button class="btn primary" type="button">Primary</button><button class="btn" type="button">Secondary</button><button class="btn" type="button" disabled>Disabled</button></div></div>
+        <div class="demo"><h3 class="demo-title">Button interaction</h3><div class="button-row"><button class="btn primary" id="toast-button" type="button">Show notification</button><button class="btn" type="button" id="dialog-open">Open dialog</button></div><p class="demo-note">点击按钮体验即时反馈与轻量通知。</p></div>
+      </div>
+    </section>
+    <section class="section" id="inputs">
+      <div class="section-head"><span class="section-index">02</span><h2>Text fields</h2></div>
+      <p class="section-desc">输入区域保持清晰边界，聚焦时使用系统强调色提示当前操作位置。</p>
+      <div class="demo-grid">
+        <div class="demo"><h3 class="demo-title">Text input</h3><div class="field-stack"><label><span class="field-label">Your name</span><input class="textbox" type="text" placeholder="Enter text"></label><label><span class="field-label">Disabled</span><input class="textbox" type="text" value="Unavailable" disabled></label></div></div>
+        <div class="demo"><h3 class="demo-title">Select</h3><label class="field-stack"><span class="field-label">Choose an option</span><select class="select" id="sample-select"><option>Windows 8</option><option>Windows 8.1</option><option>Windows 10</option><option>Windows Phone</option></select></label><p class="demo-note" id="select-value">当前选择：Windows 8</p></div>
+      </div>
+    </section>
+    <section class="section" id="choices">
+      <div class="section-head"><span class="section-index">03</span><h2>Selection controls</h2></div>
+      <p class="section-desc">复选框适合独立开关多个选项，单选按钮用于互斥选择。</p>
+      <div class="demo-grid">
+        <div class="demo"><h3 class="demo-title">Checkboxes</h3><div class="choice-list"><label class="choice"><input type="checkbox" checked> Show notifications</label><label class="choice"><input type="checkbox"> Sync settings</label><label class="choice"><input type="checkbox" disabled> Disabled option</label></div></div>
+        <div class="demo"><h3 class="demo-title">Radio buttons</h3><div class="choice-list"><label class="choice"><input type="radio" name="theme" value="light" checked> Light theme</label><label class="choice"><input type="radio" name="theme" value="dark"> Dark theme</label><label class="choice"><input type="radio" name="theme" value="system"> Follow system</label></div><p class="demo-note" id="radio-value">当前选择：Light theme</p></div>
+      </div>
+    </section>
+    <section class="section" id="switches">
+      <div class="section-head"><span class="section-index">04</span><h2>Toggle switches</h2></div>
+      <p class="section-desc">用于立即生效的双态设置。开关状态可以直接点击切换，也支持键盘操作。</p>
+      <div class="demo-grid">
+        <div class="demo"><h3 class="demo-title">Switch states</h3><label class="switch-row"><input class="switch" type="checkbox" checked> Wi-Fi</label><label class="switch-row"><input class="switch" type="checkbox"> Bluetooth</label><label class="switch-row"><input class="switch" type="checkbox" disabled> Airplane mode</label></div>
+        <div class="demo"><h3 class="demo-title">Switch value</h3><label class="switch-row"><input class="switch" id="live-switch" type="checkbox"> Enable live tile</label><p class="demo-note" id="switch-value">Live tile is off.</p></div>
+      </div>
+    </section>
+    <section class="section" id="range">
+      <div class="section-head"><span class="section-index">05</span><h2>Range & progress</h2></div>
+      <p class="section-desc">滑块和进度指示器用于表达连续数值与任务状态。</p>
+      <div class="demo-grid">
+        <div class="demo"><h3 class="demo-title">Slider</h3><input class="range" id="volume" type="range" min="0" max="100" value="68"><span class="range-value" id="volume-value">68</span><p class="demo-note">拖动滑块调整数值。</p></div>
+        <div class="demo"><h3 class="demo-title">Progress indicators</h3><div class="progress" role="progressbar" aria-label="Download progress" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill"></div></div><p class="demo-note">Determinate · 68%</p><div class="progress indeterminate" style="margin-top:22px" role="progressbar" aria-label="Loading"><div class="progress-fill"></div></div><p class="demo-note">Indeterminate · Loading</p></div>
+      </div>
+    </section>
+    <section class="section" id="navigation">
+      <div class="section-head"><span class="section-index">06</span><h2>Navigation</h2></div>
+      <p class="section-desc">轻量级选项卡与列表，用于切换内容和呈现连续信息。</p>
+      <div class="demo-grid">
+        <div class="demo"><h3 class="demo-title">Pivot / Tabs</h3><div class="tabs" role="tablist" aria-label="Sample tabs"><button class="tab" role="tab" aria-selected="true" data-tab="overview">Overview</button><button class="tab" role="tab" aria-selected="false" data-tab="details">Details</button><button class="tab" role="tab" aria-selected="false" data-tab="about">About</button></div><div class="tab-panel" id="tab-panel" role="tabpanel">Overview content — a quick summary of this section.</div></div>
+        <div class="demo"><h3 class="demo-title">List</h3><div class="sample-list"><div class="list-item"><span class="list-icon">▦</span><div class="list-copy"><div class="list-name">Start</div><div class="list-sub">Your apps and live tiles</div></div></div><div class="list-item"><span class="list-icon">⚙</span><div class="list-copy"><div class="list-name">Settings</div><div class="list-sub">System preferences</div></div></div></div></div>
+      </div>
+    </section>
+    <section class="section" id="dialog-section">
+      <div class="section-head"><span class="section-index">07</span><h2>ContentDialog</h2></div>
+      <p class="section-desc">模态对话框示例。白色遮罩、垂直矩形内容区域，以及带缓动的进入和退出过渡。</p>
+      <div class="button-row"><button class="btn primary" type="button" id="dialog-open-secondary">Show ContentDialog</button></div>
+    </section>
+  </main>
+</div>
+<footer>Modero Design · A Modern Interpretation of Metro Design</footer>
+<div class="dialog-backdrop" id="dialog-backdrop" aria-hidden="true">
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <h3 id="dialog-title">A moment, please.</h3>
+    <p id="dialog-description">This is a ContentDialog sample. Use it to present a short message or ask the user to make a decision.</p>
+    <div class="dialog-actions"><button class="btn" id="dialog-cancel" type="button">Cancel</button><button class="btn primary" id="dialog-confirm" type="button">Continue</button></div>
   </section>
-
-  <button class="next" type="button" aria-label="下一步" title="下一步">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M4.5 12h14M12.5 5.5 19 12l-6.5 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </button>
-</main>
-<div class="bottom-accent" aria-hidden="true"></div>
-<div class="toast" role="status" aria-live="polite">隐私设置已保存</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Action completed</div>
 <script>
-  const toast = document.querySelector('.toast');
-  const next = document.querySelector('.next');
-  let toastTimer;
-
-  // 每个开关都是独立的原生 checkbox，可鼠标点击，也可用空格键切换。
-  document.querySelectorAll('.switch').forEach((toggle) => {
-    toggle.addEventListener('change', () => {
-      toggle.setAttribute('aria-checked', String(toggle.checked));
-    });
-    toggle.setAttribute('aria-checked', String(toggle.checked));
-  });
-
-  next.addEventListener('click', () => {
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
-  });
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1900);
+}
+document.getElementById('toast-button').addEventListener('click', () => showToast('Action completed'));
+const select = document.getElementById('sample-select');
+select.addEventListener('change', () => document.getElementById('select-value').textContent = '当前选择：' + select.value);
+document.querySelectorAll('input[name="theme"]').forEach(radio => radio.addEventListener('change', () => {
+  const names = {light:'Light theme',dark:'Dark theme',system:'Follow system'};
+  document.getElementById('radio-value').textContent = '当前选择：' + names[radio.value];
+}));
+const liveSwitch = document.getElementById('live-switch');
+liveSwitch.addEventListener('change', () => document.getElementById('switch-value').textContent = 'Live tile is ' + (liveSwitch.checked ? 'on.' : 'off.'));
+const volume = document.getElementById('volume');
+volume.addEventListener('input', () => document.getElementById('volume-value').textContent = volume.value);
+const tabCopy = {
+  overview: 'Overview content — a quick summary of this section.',
+  details: 'Details content — additional information and settings.',
+  about: 'About content — information about this sample.'
+};
+document.querySelectorAll('[data-tab]').forEach(tab => tab.addEventListener('click', () => {
+  document.querySelectorAll('[data-tab]').forEach(item => item.setAttribute('aria-selected', String(item === tab)));
+  document.getElementById('tab-panel').textContent = tabCopy[tab.dataset.tab];
+}));
+const backdrop = document.getElementById('dialog-backdrop');
+const openDialog = () => { backdrop.classList.add('open'); backdrop.setAttribute('aria-hidden', 'false'); document.getElementById('dialog-cancel').focus(); };
+const closeDialog = () => { backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden', 'true'); };
+document.getElementById('dialog-open').addEventListener('click', openDialog);
+document.getElementById('dialog-open-secondary').addEventListener('click', openDialog);
+document.getElementById('dialog-cancel').addEventListener('click', closeDialog);
+document.getElementById('dialog-confirm').addEventListener('click', () => { closeDialog(); showToast('You selected Continue'); });
+backdrop.addEventListener('click', event => { if (event.target === backdrop) closeDialog(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && backdrop.classList.contains('open')) closeDialog(); });
+const links = [...document.querySelectorAll('.sidebar a')];
+const sections = links.map(link => document.querySelector(link.getAttribute('href')));
+const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (entry.isIntersecting) links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+}), {rootMargin: '-20% 0px -65% 0px'});
+sections.forEach(section => observer.observe(section));
 </script>
 </body>
 </html>
