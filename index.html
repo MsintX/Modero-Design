@@ -4,245 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0078d7">
-<title>Modero Design — 控件展示</title>
+<title>Modero Design — 控件实验室</title>
 <style>
-:root {
-  color-scheme: light;
-  --accent: #0078d7;
-  --accent-hover: #006cc1;
-  --ink: #171717;
-  --muted: #666;
-  --line: #d6d6d6;
-  --surface: #f2f2f2;
-  --font: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: #fff; color: var(--ink); font-family: var(--font); font-weight: 400; -webkit-font-smoothing: antialiased; }
-button, input, select { font: inherit; }
-button { cursor: pointer; }
-.topbar { height: 48px; display: flex; align-items: center; padding: 0 32px; border-bottom: 1px solid #e5e5e5; gap: 12px; }
-.brand-mark { width: 10px; height: 10px; background: var(--accent); }
-.brand { font-size: 15px; font-weight: 600; letter-spacing: .01em; }
-.topbar-note { margin-left: auto; color: #777; font-size: 12px; }
-.hero { padding: 52px 7.2vw 38px; background: #f7f7f7; }
-.eyebrow { margin: 0 0 9px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-h1 { margin: 0; font-size: clamp(38px, 5vw, 62px); line-height: 1.08; font-weight: 300; letter-spacing: -.045em; }
-.hero p { max-width: 720px; margin: 18px 0 0; color: #444; font-size: 16px; line-height: 1.55; }
-.page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: clamp(32px, 5vw, 76px); padding: 42px 7.2vw 100px; }
-.sidebar { position: sticky; top: 24px; align-self: start; }
-.sidebar-label { margin: 0 0 12px; color: #777; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-.sidebar a { display: block; padding: 8px 12px; color: #333; text-decoration: none; font-size: 14px; border-left: 2px solid transparent; }
-.sidebar a:hover { color: var(--accent); background: #f5f5f5; }
-.sidebar a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
-.content { min-width: 0; max-width: 1040px; }
-.section { padding: 0 0 42px; margin: 0 0 38px; border-bottom: 1px solid #e5e5e5; scroll-margin-top: 24px; }
-.section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 9px; }
-h2 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 300; letter-spacing: -.025em; }
-.section-index { color: var(--accent); font-size: 12px; font-weight: 600; }
-.section-desc { margin: 0 0 25px; color: #666; font-size: 14px; line-height: 1.5; }
-.demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 42px; }
-.demo { min-width: 0; }
-.demo-title { margin: 0 0 13px; font-size: 14px; font-weight: 600; }
-.demo-note { margin: 10px 0 0; color: #777; font-size: 12px; line-height: 1.45; }
-.button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.btn { min-height: 36px; padding: 0 18px; border: 1px solid #777; border-radius: 0; background: transparent; color: #222; font-size: 14px; transition: background .12s ease, border-color .12s ease, color .12s ease; }
-.btn:hover { background: #f1f1f1; }
-.btn:active { background: #e5e5e5; }
-.btn:focus-visible, input:focus-visible, select:focus-visible, .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
-.btn.primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
-.btn.primary:active { background: #005a9e; }
-.btn:disabled { opacity: .42; cursor: default; }
-.textbox, .select { width: 100%; height: 38px; padding: 0 10px; border: 1px solid #777; border-radius: 0; background: #fff; color: #222; font-size: 14px; }
-.textbox:hover, .select:hover { border-color: #333; }
-.textbox::placeholder { color: #777; }
-.field-label { display: block; margin-bottom: 7px; color: #333; font-size: 13px; }
-.field-stack { display: grid; gap: 15px; max-width: 390px; }
-.choice-list { display: grid; gap: 13px; }
-.choice { display: flex; align-items: center; gap: 10px; width: fit-content; font-size: 14px; cursor: pointer; }
-.choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
-.switch-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; font-size: 14px; }
-.switch { appearance: none; width: 44px; height: 22px; position: relative; margin: 0; border: 2px solid #666; border-radius: 0; background: #fff; cursor: pointer; transition: background .14s ease, border-color .14s ease; }
-.switch::after { content: ""; position: absolute; width: 12px; height: 12px; left: 3px; top: 3px; background: #666; transition: transform .14s ease, background .14s ease; }
-.switch:checked { border-color: var(--accent); background: var(--accent); }
-.switch:checked::after { background: #fff; transform: translateX(20px); }
-.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.range { width: min(100%, 330px); accent-color: var(--accent); }
-.range-value { display: inline-block; min-width: 35px; margin-left: 10px; color: #555; font-size: 13px; font-variant-numeric: tabular-nums; }
-.progress { width: min(100%, 330px); height: 4px; background: #ddd; overflow: hidden; }
-.progress-fill { width: 68%; height: 100%; background: var(--accent); }
-.progress.indeterminate { position: relative; }
-.progress.indeterminate .progress-fill { width: 32%; animation: indeterminate 1.5s ease-in-out infinite; }
-@keyframes indeterminate { from { transform: translateX(-110%); } to { transform: translateX(340%); } }
-.tabs { display: flex; gap: 0; border-bottom: 1px solid #ccc; }
-.tab { position: relative; padding: 10px 16px 12px; border: 0; background: transparent; color: #555; font-size: 14px; }
-.tab[aria-selected="true"] { color: var(--accent); font-weight: 600; }
-.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: var(--accent); }
-.tab-panel { padding: 17px 2px; color: #444; font-size: 14px; line-height: 1.5; }
-.sample-list { max-width: 460px; }
-.list-item { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 9px 10px; border-bottom: 1px solid #e5e5e5; }
-.list-icon { width: 32px; height: 32px; display: grid; place-items: center; background: #e5f2fb; color: var(--accent); font-size: 16px; }
-.list-copy { min-width: 0; }
-.list-name { font-size: 14px; }
-.list-sub { margin-top: 2px; color: #777; font-size: 12px; }
-.dialog-backdrop { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgb(255 255 255 / 78%); opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s; }
-.dialog-backdrop.open { opacity: 1; visibility: visible; }
-.dialog { width: min(440px, 100%); padding: 30px 32px 24px; background: #fff; box-shadow: 0 12px 42px rgb(0 0 0 / 20%); transform: translateY(12px) scale(.98); transition: transform .22s cubic-bezier(.2,.8,.2,1); }
-.dialog-backdrop.open .dialog { transform: translateY(0) scale(1); }
-.dialog h3 { margin: 0 0 12px; font-size: 24px; font-weight: 300; }
-.dialog p { margin: 0 0 25px; color: #555; font-size: 14px; line-height: 1.55; }
-.dialog-actions { display: flex; justify-content: flex-end; gap: 9px; }
-.toast { position: fixed; left: 50%; bottom: 24px; z-index: 20; padding: 10px 16px; background: #333; color: #fff; font-size: 13px; opacity: 0; transform: translate(-50%, 10px); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-footer { padding: 20px 7.2vw 28px; border-top: 1px solid #e5e5e5; color: #888; font-size: 12px; }
-@media (max-width: 760px) {
-  .topbar { padding: 0 20px; }
-  .hero { padding: 40px 24px 32px; }
-  .page { grid-template-columns: 1fr; padding: 30px 24px 70px; }
-  .sidebar { position: static; display: flex; overflow-x: auto; gap: 4px; padding-bottom: 8px; }
-  .sidebar-label { display: none; }
-  .sidebar a { flex: 0 0 auto; border-left: 0; border-bottom: 2px solid transparent; }
-  .sidebar a.active { border-bottom-color: var(--accent); }
-  .demo-grid { grid-template-columns: 1fr; gap: 25px; }
-  footer { padding-left: 24px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-}
+:root{color-scheme:light;--blue:#0078d7;--blue-dark:#005a9e;--ink:#171717;--muted:#666;--line:#dedede;--paper:#fff;--mist:#f3f6f8;--font:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:400;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}
+.masthead{height:54px;padding:0 5vw;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.mark{width:12px;height:12px;background:var(--blue)}.wordmark{font-size:14px;font-weight:650;letter-spacing:.08em}.mast-meta{margin-left:auto;color:#777;font-size:12px}
+.hero{position:relative;min-height:340px;padding:54px 8vw 48px;background:var(--mist);overflow:hidden}.hero:after{content:"M";position:absolute;right:8vw;top:-100px;font-size:440px;line-height:1;font-weight:700;letter-spacing:-.12em;color:rgb(0 120 215 / 5%);pointer-events:none}.hero-inner{position:relative;z-index:1;max-width:1100px}.kicker{margin:0 0 16px;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.16em}.hero h1{max-width:800px;margin:0;font-size:clamp(48px,8vw,100px);font-weight:300;letter-spacing:-.075em;line-height:.98}.hero-copy{max-width:600px;margin:24px 0 0;color:#505050;font-size:16px;line-height:1.65}.hero-foot{display:flex;align-items:center;gap:16px;margin-top:34px;color:#666;font-size:12px}.hero-rule{width:48px;height:2px;background:var(--blue)}
+.indexbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:0;padding:0 5vw;background:rgb(255 255 255 / 96%);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);overflow-x:auto}.indexbar-label{flex:none;margin-right:24px;color:#888;font-size:10px;font-weight:700;letter-spacing:.13em}.indexbar a{flex:none;padding:17px 13px 15px;color:#555;text-decoration:none;font-size:13px;border-bottom:2px solid transparent}.indexbar a:hover,.indexbar a.active{color:var(--blue)}.indexbar a.active{border-bottom-color:var(--blue)}
+main{max-width:1440px;margin:0 auto;padding:0 8vw 90px}.introline{display:flex;align-items:baseline;gap:18px;padding:48px 0 34px;border-bottom:1px solid var(--line)}.introline h2{margin:0;font-size:26px;font-weight:300;letter-spacing:-.03em}.introline p{margin:0;color:#777;font-size:13px}
+.component{display:grid;grid-template-columns:minmax(190px, .72fr) minmax(0,2fr);gap:5vw;padding:56px 0 62px;border-bottom:1px solid var(--line);scroll-margin-top:68px}.component-heading{position:relative}.number{display:block;margin-bottom:18px;color:var(--blue);font-size:13px;font-weight:650;letter-spacing:.08em}.component-heading h2{max-width:250px;margin:0;font-size:clamp(30px,3.3vw,44px);font-weight:300;line-height:1.05;letter-spacing:-.055em}.component-heading p{max-width:260px;margin:16px 0 0;color:#777;font-size:13px;line-height:1.65}.stage{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 5vw;align-content:start}.demo{min-width:0}.demo.wide{grid-column:1/-1}.demo-label{margin:0 0 16px;color:#777;font-size:11px;font-weight:700;letter-spacing:.1em}.demo-surface{min-height:92px;padding:22px 24px;background:#f5f5f5;display:flex;align-items:center;flex-wrap:wrap;gap:12px}.demo-surface.white{background:#fff;border:1px solid var(--line)}.demo-caption{margin:10px 0 0;color:#888;font-size:12px;line-height:1.5}
+.btn{min-height:38px;padding:0 20px;border:1px solid #666;border-radius:0;background:transparent;color:#222;font-size:14px;transition:background .12s ease,border-color .12s ease,color .12s ease}.btn:hover{background:#e9e9e9}.btn:active{background:#dcdcdc}.btn.primary{border-color:var(--blue);background:var(--blue);color:#fff}.btn.primary:hover{border-color:var(--blue-dark);background:var(--blue-dark)}.btn:disabled{opacity:.4;cursor:default}.btn:focus-visible,input:focus-visible,select:focus-visible,.tab:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.textbox,.select{width:100%;height:40px;padding:0 11px;border:1px solid #777;border-radius:0;background:#fff;color:#222;font-size:14px}.textbox:hover,.select:hover{border-color:#222}.textbox::placeholder{color:#888}.field{display:block;width:min(100%,380px)}.field+.field{margin-top:18px}.field-label{display:block;margin-bottom:7px;font-size:13px;color:#444}
+.choice-list{display:grid;gap:16px}.choice{display:flex;align-items:center;gap:11px;width:max-content;max-width:100%;font-size:14px;cursor:pointer}.choice input{width:18px;height:18px;margin:0;accent-color:var(--blue)}
+.switch-line{display:flex;align-items:center;gap:14px;margin:0 0 20px;font-size:14px}.switch{appearance:none;position:relative;width:46px;height:22px;margin:0;border:2px solid #666;border-radius:0;background:#fff;cursor:pointer;transition:background .14s,border-color .14s}.switch:after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;background:#666;transition:transform .16s cubic-bezier(.2,.8,.2,1),background .14s}.switch:checked{border-color:var(--blue);background:var(--blue)}.switch:checked:after{transform:translateX(22px);background:#fff}
+.range{width:min(100%,400px);accent-color:var(--blue)}.range-value{margin-left:12px;color:#555;font-size:13px;font-variant-numeric:tabular-nums}.progress{width:min(100%,420px);height:4px;background:#d8d8d8;overflow:hidden}.progress-fill{width:68%;height:100%;background:var(--blue)}.progress.indeterminate{position:relative}.progress.indeterminate .progress-fill{width:30%;animation:load 1.5s ease-in-out infinite}@keyframes load{from{transform:translateX(-110%)}to{transform:translateX(440%)}}
+.tabs{display:flex;gap:6px;border-bottom:1px solid #ccc}.tab{position:relative;padding:12px 17px 14px;border:0;background:transparent;color:#555;font-size:14px}.tab[aria-selected=true]{color:var(--blue);font-weight:650}.tab[aria-selected=true]:after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--blue)}.tab-panel{min-height:74px;padding:18px 2px;color:#444;font-size:14px;line-height:1.6}
+.list{max-width:520px}.list-item{display:flex;align-items:center;gap:15px;min-height:66px;padding:10px 12px;border-bottom:1px solid #e5e5e5}.list-icon{width:38px;height:38px;display:grid;place-items:center;background:#e3f1fb;color:var(--blue);font-size:19px}.list-name{font-size:14px}.list-sub{margin-top:4px;color:#888;font-size:12px}
+.dialog-backdrop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgb(255 255 255 / 82%);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s}.dialog-backdrop.open{opacity:1;visibility:visible}.dialog{width:min(460px,100%);padding:34px 36px 26px;background:#fff;box-shadow:0 14px 48px rgb(0 0 0 / 19%);transform:translateY(16px) scale(.985);transition:transform .24s cubic-bezier(.2,.8,.2,1)}.dialog-backdrop.open .dialog{transform:translateY(0) scale(1)}.dialog h3{margin:0 0 14px;font-size:28px;font-weight:300;letter-spacing:-.04em}.dialog p{margin:0 0 28px;color:#555;font-size:14px;line-height:1.65}.dialog-actions{display:flex;justify-content:flex-end;gap:10px}
+.toast{position:fixed;left:50%;bottom:26px;z-index:30;padding:11px 18px;background:#292929;color:#fff;font-size:13px;opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .18s,transform .18s}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:flex;justify-content:space-between;gap:20px}
+@media(max-width:760px){.masthead{padding:0 22px}.hero{padding:44px 24px 42px;min-height:300px}.hero:after{right:-20px;top:5px;font-size:240px}.hero h1{font-size:58px}.indexbar{padding:0 14px}.indexbar-label{display:none}main{padding:0 24px 65px}.introline{display:block;padding:34px 0 25px}.introline p{margin-top:8px}.component{grid-template-columns:1fr;gap:28px;padding:42px 0}.component-heading h2{max-width:none}.component-heading p{max-width:500px}.stage{gap:24px 18px}.demo-surface{padding:18px}.component-heading{display:grid;grid-template-columns:42px 1fr;column-gap:12px}.number{grid-row:1/3;margin:5px 0}.component-heading h2{grid-column:2}.component-heading p{grid-column:2;margin-top:9px}footer{padding:22px 24px;display:block}footer span{display:block;margin-top:5px}}
+@media(max-width:480px){.stage{grid-template-columns:1fr}.demo.wide{grid-column:auto}.hero h1{font-size:48px}.hero-copy{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <span class="brand-mark" aria-hidden="true"></span>
-  <span class="brand">MODERO DESIGN</span>
-  <span class="topbar-note">HTML · CSS · JavaScript / 预览</span>
-</header>
-<header class="hero">
-  <p class="eyebrow">设计系统 / 01</p>
-  <h1>控件展示</h1>
-  <p>Metro 风格控件展示。这里不是某个具体应用的界面，而是用于观察、体验和验证 Modero Design 基础控件的交互实验场。</p>
-</header>
-<div class="page">
-  <nav class="sidebar" aria-label="控件目录">
-    <p class="sidebar-label">控件目录</p>
-    <a class="active" href="#buttons" >按钮</a>
-    <a href="#inputs" >文本输入</a>
-    <a href="#choices" >选择控件</a>
-    <a href="#switches" >切换开关</a>
-    <a href="#range">Range & progress</a>
-    <a href="#navigation" >导航</a>
-    <a href="#dialog-section" >内容对话框</a>
-  </nav>
-  <main class="content">
-    <section class="section" id="buttons">
-      <div class="section-head"><span class="section-index">01</span><h2>按钮</h2></div>
-      <p class="section-desc">简洁、直接的矩形按钮。强调色只用于主要操作，次要操作保持轻量。</p>
-      <div class="demo-grid">
-        <div class="demo"><h3 class="demo-title">按钮样式</h3><div class="button-row"><button class="btn primary" type="button">主要按钮</button><button class="btn" type="button">次要按钮</button><button class="btn" type="button" disabled>不可用</button></div></div>
-        <div class="demo"><h3 class="demo-title">按钮交互</h3><div class="button-row"><button class="btn primary" id="toast-button" type="button">显示通知</button><button class="btn" type="button" id="dialog-open">打开对话框</button></div><p class="demo-note">点击按钮体验即时反馈与轻量通知。</p></div>
-      </div>
-    </section>
-    <section class="section" id="inputs">
-      <div class="section-head"><span class="section-index">02</span><h2>文本输入</h2></div>
-      <p class="section-desc">输入区域保持清晰边界，聚焦时使用系统强调色提示当前操作位置。</p>
-      <div class="demo-grid">
-        <div class="demo"><h3 class="demo-title">文本输入框</h3><div class="field-stack"><label><span class="field-label">你的名称</span><input class="textbox" type="text" placeholder="请输入内容"></label><label><span class="field-label">不可用</span><input class="textbox" type="text" value="当前不可用" disabled></label></div></div>
-        <div class="demo"><h3 class="demo-title">下拉选择框</h3><label class="field-stack"><span class="field-label">选择一个选项</span><select class="select" id="sample-select"><option>Windows 8</option><option>Windows 8.1</option><option>Windows 10</option><option>Windows Phone</option></select></label><p class="demo-note" id="select-value">当前选择：Windows 8</p></div>
-      </div>
-    </section>
-    <section class="section" id="choices">
-      <div class="section-head"><span class="section-index">03</span><h2>选择控件</h2></div>
-      <p class="section-desc">复选框适合独立开关多个选项，单选按钮用于互斥选择。</p>
-      <div class="demo-grid">
-        <div class="demo"><h3 class="demo-title">复选框</h3><div class="choice-list"><label class="choice"><input type="checkbox" checked> 显示通知</label><label class="choice"><input type="checkbox"> 同步设置</label><label class="choice"><input type="checkbox" disabled> 不可用选项</label></div></div>
-        <div class="demo"><h3 class="demo-title">单选按钮</h3><div class="choice-list"><label class="choice"><input type="radio" name="theme" value="light" checked> 浅色主题</label><label class="choice"><input type="radio" name="theme" value="dark"> 深色主题</label><label class="choice"><input type="radio" name="theme" value="system"> 跟随系统</label></div><p class="demo-note" id="radio-value">当前选择：Light theme</p></div>
-      </div>
-    </section>
-    <section class="section" id="switches">
-      <div class="section-head"><span class="section-index">04</span><h2>切换开关</h2></div>
-      <p class="section-desc">用于立即生效的双态设置。开关状态可以直接点击切换，也支持键盘操作。</p>
-      <div class="demo-grid">
-        <div class="demo"><h3 class="demo-title">开关状态</h3><label class="switch-row"><input class="switch" type="checkbox" checked >无线网络</label><label class="switch-row"><input class="switch" type="checkbox" >蓝牙</label><label class="switch-row"><input class="switch" type="checkbox" disabled >飞行模式</label></div>
-        <div class="demo"><h3 class="demo-title">开关状态反馈</h3><label class="switch-row"><input class="switch" id="live-switch" type="checkbox"> 启用动态磁贴</label><p class="demo-note" id="switch-value">动态磁贴已关闭。</p></div>
-      </div>
-    </section>
-    <section class="section" id="range">
-      <div class="section-head"><span class="section-index">05</span><h2>Range & progress</h2></div>
-      <p class="section-desc">滑块和进度指示器用于表达连续数值与任务状态。</p>
-      <div class="demo-grid">
-        <div class="demo"><h3 class="demo-title">滑块</h3><input class="range" id="volume" type="range" min="0" max="100" value="68"><span class="range-value" id="volume-value">68</span><p class="demo-note">拖动滑块调整数值。</p></div>
-        <div class="demo"><h3 class="demo-title">进度指示器</h3><div class="progress" role="progressbar" aria-label="下载进度" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill"></div></div><p class="demo-note">确定进度 · 68%</p><div class="progress indeterminate" style="margin-top:22px" role="progressbar" aria-label="正在加载"><div class="progress-fill"></div></div><p class="demo-note">不确定进度 · 正在加载</p></div>
-      </div>
-    </section>
-    <section class="section" id="navigation">
-      <div class="section-head"><span class="section-index">06</span><h2>导航</h2></div>
-      <p class="section-desc">轻量级选项卡与列表，用于切换内容和呈现连续信息。</p>
-      <div class="demo-grid">
-        <div class="demo"><h3 class="demo-title">枢轴导航 / 选项卡</h3><div class="tabs" role="tablist" aria-label="示例选项卡"><button class="tab" role="tab" aria-selected="true" data-tab="overview">概览</button><button class="tab" role="tab" aria-selected="false" data-tab="details">详情</button><button class="tab" role="tab" aria-selected="false" data-tab="about">关于</button></div><div class="tab-panel" id="tab-panel" role="tabpanel">概览内容 — 当前部分的简要摘要。</div></div>
-        <div class="demo"><h3 class="demo-title">列表</h3><div class="sample-list"><div class="list-item"><span class="list-icon">▦</span><div class="list-copy"><div class="list-name">开始</div><div class="list-sub">应用与动态磁贴</div></div></div><div class="list-item"><span class="list-icon">⚙</span><div class="list-copy"><div class="list-name">设置</div><div class="list-sub">系统偏好设置</div></div></div></div></div>
-      </div>
-    </section>
-    <section class="section" id="dialog-section">
-      <div class="section-head"><span class="section-index">07</span><h2>内容对话框</h2></div>
-      <p class="section-desc">模态对话框示例。白色遮罩、垂直矩形内容区域，以及带缓动的进入和退出过渡。</p>
-      <div class="button-row"><button class="btn primary" type="button" id="dialog-open-secondary">显示内容对话框</button></div>
-    </section>
-  </main>
-</div>
-<footer>Modero Design · 现代 Metro 设计语言的再诠释</footer>
-<div class="dialog-backdrop" id="dialog-backdrop" aria-hidden="true">
-  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-description">
-    <h3 id="dialog-title">请稍候</h3>
-    <p id="dialog-description">这是一个内容对话框示例。你可以使用它展示简短消息，或请用户作出选择。</p>
-    <div class="dialog-actions"><button class="btn" id="dialog-cancel" type="button">取消</button><button class="btn primary" id="dialog-confirm" type="button">继续</button></div>
+<header class="masthead"><span class="mark" aria-hidden="true"></span><span class="wordmark">MODERO DESIGN</span><span class="mast-meta">设计语言实验室　/　交互预览</span></header>
+<section class="hero">
+  <div class="hero-inner">
+    <p class="kicker">MODERO DESIGN SYSTEM　/　组件实验 01</p>
+    <h1>让界面<br>回归内容。</h1>
+    <p class="hero-copy">从 Metro 的设计思想出发，重新探索数字界面的排版、控件与交互。这里展示的是 Modero 正在形成的设计语言，而不是某个现成应用的界面模板。</p>
+    <div class="hero-foot"><span class="hero-rule"></span><span>控件实验室</span><span>HTML · CSS · JavaScript</span></div>
+  </div>
+</section>
+<nav class="indexbar" aria-label="组件导航"><span class="indexbar-label">组件索引</span><a class="active" href="#buttons">按钮</a><a href="#inputs">文本输入</a><a href="#choices">选择控件</a><a href="#switches">切换开关</a><a href="#range">滑块与进度</a><a href="#navigation">导航与列表</a><a href="#dialog-section">内容对话框</a></nav>
+<main>
+  <div class="introline"><h2>基础控件</h2><p>可操作的组件样例 · 点击、切换、拖动，体验它们的状态变化。</p></div>
+  <section class="component" id="buttons">
+    <div class="component-heading"><span class="number">01</span><h2>按钮</h2><p>明确表达操作层级。主要操作使用强调色，其余操作保持克制。</p></div>
+    <div class="stage">
+      <div class="demo"><p class="demo-label">按钮层级</p><div class="demo-surface"><button class="btn primary">主要操作</button><button class="btn">次要操作</button><button class="btn" disabled>不可用</button></div></div>
+      <div class="demo"><p class="demo-label">即时反馈</p><div class="demo-surface white"><button class="btn primary" id="toast-button">显示通知</button><button class="btn" id="dialog-open">打开对话框</button></div><p class="demo-caption">通过轻量通知与模态窗口反馈操作结果。</p></div>
+    </div>
   </section>
-</div>
+  <section class="component" id="inputs">
+    <div class="component-heading"><span class="number">02</span><h2>文本输入</h2><p>输入控件不需要多余装饰。边界、焦点与占位文本负责传达状态。</p></div>
+    <div class="stage">
+      <div class="demo"><p class="demo-label">单行文本</p><div class="demo-surface white" style="display:block"><label class="field"><span class="field-label">显示名称</span><input class="textbox" placeholder="输入一些内容"></label><label class="field"><span class="field-label">禁用状态</span><input class="textbox" value="此字段不可编辑" disabled></label></div></div>
+      <div class="demo"><p class="demo-label">选项选择</p><div class="demo-surface" style="display:block"><label class="field"><span class="field-label">选择系统版本</span><select class="select" id="sample-select"><option>Windows 8</option><option>Windows 8.1</option><option>Windows 10</option><option>Windows Phone</option></select></label><p class="demo-caption" id="select-value">当前选择：Windows 8</p></div></div>
+    </div>
+  </section>
+  <section class="component" id="choices">
+    <div class="component-heading"><span class="number">03</span><h2>选择控件</h2><p>复选框表达多个独立选项，单选按钮表达同一组选项中的唯一选择。</p></div>
+    <div class="stage">
+      <div class="demo"><p class="demo-label">复选框 · 多项选择</p><div class="demo-surface white"><div class="choice-list"><label class="choice"><input type="checkbox" checked> 显示通知</label><label class="choice"><input type="checkbox"> 同步设置</label><label class="choice"><input type="checkbox" disabled> 不可用选项</label></div></div></div>
+      <div class="demo"><p class="demo-label">单选按钮 · 单项选择</p><div class="demo-surface white"><div class="choice-list"><label class="choice"><input type="radio" name="theme" value="light" checked> 浅色主题</label><label class="choice"><input type="radio" name="theme" value="dark"> 深色主题</label><label class="choice"><input type="radio" name="theme" value="system"> 跟随系统</label></div></div><p class="demo-caption" id="radio-value">当前选择：浅色主题</p></div>
+    </div>
+  </section>
+  <section class="component" id="switches">
+    <div class="component-heading"><span class="number">04</span><h2>切换开关</h2><p>用于即时生效的双态设置。让当前状态一目了然，也让操作保持直接。</p></div>
+    <div class="stage">
+      <div class="demo"><p class="demo-label">常见状态</p><div class="demo-surface white" style="display:block"><label class="switch-line"><input class="switch" type="checkbox" checked> 无线网络</label><label class="switch-line"><input class="switch" type="checkbox"> 蓝牙</label><label class="switch-line"><input class="switch" type="checkbox" disabled> 飞行模式</label></div></div>
+      <div class="demo"><p class="demo-label">状态联动</p><div class="demo-surface"><label class="switch-line"><input class="switch" id="live-switch" type="checkbox"> 启用动态磁贴</label></div><p class="demo-caption" id="switch-value">动态磁贴当前处于关闭状态。</p></div>
+    </div>
+  </section>
+  <section class="component" id="range">
+    <div class="component-heading"><span class="number">05</span><h2>滑块与进度</h2><p>连续数值与任务状态。通过位置、长度和运动传达变化，而非额外说明。</p></div>
+    <div class="stage">
+      <div class="demo"><p class="demo-label">数值调节</p><div class="demo-surface white"><input class="range" id="volume" type="range" min="0" max="100" value="68"><span class="range-value" id="volume-value">68</span></div><p class="demo-caption">拖动滑块调整数值。</p></div>
+      <div class="demo"><p class="demo-label">确定进度 · 68%</p><div class="demo-surface white" style="display:block;padding-top:32px"><div class="progress" role="progressbar" aria-label="下载进度" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill"></div></div><p class="demo-caption">任务进度可量化时，显示明确的完成比例。</p></div></div>
+      <div class="demo wide"><p class="demo-label">不确定进度 · 正在加载</p><div class="demo-surface"><div class="progress indeterminate" role="progressbar" aria-label="正在加载"><div class="progress-fill"></div></div></div></div>
+    </div>
+  </section>
+  <section class="component" id="navigation">
+    <div class="component-heading"><span class="number">06</span><h2>导航与列表</h2><p>让导航服务于内容。选项卡负责切换视图，列表负责组织连续信息。</p></div>
+    <div class="stage">
+      <div class="demo wide"><p class="demo-label">枢轴导航 / 选项卡</p><div class="demo-surface white" style="display:block"><div class="tabs" role="tablist" aria-label="示例选项卡"><button class="tab" role="tab" aria-selected="true" data-tab="overview">概览</button><button class="tab" role="tab" aria-selected="false" data-tab="details">详情</button><button class="tab" role="tab" aria-selected="false" data-tab="about">关于</button></div><div class="tab-panel" id="tab-panel" role="tabpanel">概览内容 — 当前部分的简要摘要。</div></div></div>
+      <div class="demo wide"><p class="demo-label">信息列表</p><div class="list"><div class="list-item"><span class="list-icon">▦</span><div><div class="list-name">开始</div><div class="list-sub">应用与动态磁贴</div></div></div><div class="list-item"><span class="list-icon">⚙</span><div><div class="list-name">设置</div><div class="list-sub">系统偏好设置</div></div></div></div></div>
+    </div>
+  </section>
+  <section class="component" id="dialog-section">
+    <div class="component-heading"><span class="number">07</span><h2>内容对话框</h2><p>用于短暂打断当前流程、呈现重要信息或请求用户作出决定。</p></div>
+    <div class="stage">
+      <div class="demo wide"><p class="demo-label">模态交互</p><div class="demo-surface"><button class="btn primary" id="dialog-open-secondary">预览内容对话框</button><span class="demo-caption">包含遮罩、进入与退出缓动，可点击遮罩或按 Esc 关闭。</span></div></div>
+    </div>
+  </section>
+</main>
+<footer><span>MODERO DESIGN</span><span>继承 Metro 的思想，探索自己的表达。</span></footer>
+<div class="dialog-backdrop" id="dialog-backdrop" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-description"><h3 id="dialog-title">请确认此操作</h3><p id="dialog-description">这是 Modero 内容对话框的交互示例。你可以在这里呈现重要信息，或让用户在继续之前作出选择。</p><div class="dialog-actions"><button class="btn" id="dialog-cancel">取消</button><button class="btn primary" id="dialog-confirm">继续</button></div></section></div>
 <div class="toast" id="toast" role="status" aria-live="polite">操作已完成</div>
 <script>
-const toast = document.getElementById('toast');
-let toastTimer;
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 1900);
-}
-document.getElementById('toast-button').addEventListener('click', () => showToast('Action completed'));
-const select = document.getElementById('sample-select');
-select.addEventListener('change', () => document.getElementById('select-value').textContent = '当前选择：' + select.value);
-document.querySelectorAll('input[name="theme"]').forEach(radio => radio.addEventListener('change', () => {
-  const names = {light:'浅色主题',dark:'深色主题',system:'跟随系统'};
-  document.getElementById('radio-value').textContent = '当前选择：' + names[radio.value];
-}));
-const liveSwitch = document.getElementById('live-switch');
-liveSwitch.addEventListener('change', () => document.getElementById('switch-value').textContent = '动态磁贴已' + (liveSwitch.checked ? '开启。' : '关闭。'));
-const volume = document.getElementById('volume');
-volume.addEventListener('input', () => document.getElementById('volume-value').textContent = volume.value);
-const tabCopy = {
-  overview: '概览内容 — 当前部分的简要摘要。',
-  details: '详情内容 — 更多信息与设置。',
-  about: '关于内容 — 此示例的相关信息。'
-};
-document.querySelectorAll('[data-tab]').forEach(tab => tab.addEventListener('click', () => {
-  document.querySelectorAll('[data-tab]').forEach(item => item.setAttribute('aria-selected', String(item === tab)));
-  document.getElementById('tab-panel').textContent = tabCopy[tab.dataset.tab];
-}));
-const backdrop = document.getElementById('dialog-backdrop');
-const openDialog = () => { backdrop.classList.add('open'); backdrop.setAttribute('aria-hidden', 'false'); document.getElementById('dialog-cancel').focus(); };
-const closeDialog = () => { backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden', 'true'); };
-document.getElementById('dialog-open').addEventListener('click', openDialog);
-document.getElementById('dialog-open-secondary').addEventListener('click', openDialog);
-document.getElementById('dialog-cancel').addEventListener('click', closeDialog);
-document.getElementById('dialog-confirm').addEventListener('click', () => { closeDialog(); showToast('你选择了继续'); });
-backdrop.addEventListener('click', event => { if (event.target === backdrop) closeDialog(); });
-document.addEventListener('keydown', event => { if (event.key === 'Escape' && backdrop.classList.contains('open')) closeDialog(); });
-const links = [...document.querySelectorAll('.sidebar a')];
-const sections = links.map(link => document.querySelector(link.getAttribute('href')));
-const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-  if (entry.isIntersecting) links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
-}), {rootMargin: '-20% 0px -65% 0px'});
-sections.forEach(section => observer.observe(section));
+const toast=document.getElementById('toast');let toastTimer;
+function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1900)}
+document.getElementById('toast-button').addEventListener('click',()=>showToast('操作已完成'));
+const select=document.getElementById('sample-select');select.addEventListener('change',()=>document.getElementById('select-value').textContent='当前选择：'+select.value);
+document.querySelectorAll('input[name="theme"]').forEach(radio=>radio.addEventListener('change',()=>{const names={light:'浅色主题',dark:'深色主题',system:'跟随系统'};document.getElementById('radio-value').textContent='当前选择：'+names[radio.value]}));
+const liveSwitch=document.getElementById('live-switch');liveSwitch.addEventListener('change',()=>document.getElementById('switch-value').textContent='动态磁贴当前处于'+(liveSwitch.checked?'开启':'关闭')+'状态。');
+const volume=document.getElementById('volume');volume.addEventListener('input',()=>document.getElementById('volume-value').textContent=volume.value);
+const tabCopy={overview:'概览内容 — 当前部分的简要摘要。',details:'详情内容 — 更多信息与设置。',about:'关于内容 — 此示例的相关信息。'};
+document.querySelectorAll('[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(item=>item.setAttribute('aria-selected',String(item===tab)));document.getElementById('tab-panel').textContent=tabCopy[tab.dataset.tab]}));
+const backdrop=document.getElementById('dialog-backdrop');const openDialog=()=>{backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false');document.getElementById('dialog-cancel').focus()};const closeDialog=()=>{backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true')};
+document.getElementById('dialog-open').addEventListener('click',openDialog);document.getElementById('dialog-open-secondary').addEventListener('click',openDialog);document.getElementById('dialog-cancel').addEventListener('click',closeDialog);document.getElementById('dialog-confirm').addEventListener('click',()=>{closeDialog();showToast('你选择了继续')});backdrop.addEventListener('click',event=>{if(event.target===backdrop)closeDialog()});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&backdrop.classList.contains('open'))closeDialog()});
+const navLinks=[...document.querySelectorAll('.indexbar a')];const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href')));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id))}),{rootMargin:'-20% 0px -65% 0px'});sections.forEach(section=>observer.observe(section));
 </script>
 </body>
 </html>
