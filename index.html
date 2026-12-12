@@ -313,7 +313,9 @@ input[type="reset"],
 const toast=document.getElementById('toast');let toastTimer;
 function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1900)}
 document.getElementById('toast-button').addEventListener('click',()=>showToast('操作已完成'));
-const select=document.getElementById('sample-select');select.addEventListener('change',()=>document.getElementById('select-value').textContent='当前选择：'+select.value);\nconst searchInput=document.getElementById('search-input');document.getElementById('clear-search').addEventListener('click',()=>{searchInput.value='';searchInput.focus()});\nconst messageInput=document.getElementById('message-input');const messageCount=document.getElementById('message-count');messageInput.addEventListener('input',()=>messageCount.textContent=messageInput.value.length+' / 120');
+const select=document.getElementById('sample-select');select.addEventListener('change',()=>document.getElementById('select-value').textContent='当前选择：'+select.value);
+const searchInput=document.getElementById('search-input');document.getElementById('clear-search').addEventListener('click',()=>{searchInput.value='';searchInput.focus()});
+const messageInput=document.getElementById('message-input');const messageCount=document.getElementById('message-count');messageInput.addEventListener('input',()=>messageCount.textContent=messageInput.value.length+' / 120');
 document.querySelectorAll('input[name="theme"]').forEach(radio=>radio.addEventListener('change',()=>{const names={light:'浅色主题',dark:'深色主题',system:'跟随系统'};document.getElementById('radio-value').textContent='当前选择：'+names[radio.value]}));
 const liveSwitch=document.getElementById('live-switch');liveSwitch.addEventListener('change',()=>document.getElementById('switch-value').textContent='动态磁贴当前处于'+(liveSwitch.checked?'开启':'关闭')+'状态。');
 const volume=document.getElementById('volume');volume.addEventListener('input',()=>document.getElementById('volume-value').textContent=volume.value);
