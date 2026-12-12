@@ -16,7 +16,7 @@ main{max-width:1440px;margin:0 auto;padding:0 8vw 90px}.introline{display:flex;a
 .btn{position:relative;isolation:isolate;min-height:36px;padding:5px 16px;border:2px solid #000;border-radius:3px;background:transparent;color:var(--ink,inherit);font-size:14px;overflow:hidden;transition:transform .1s ease,color .1s ease,border-color .1s ease}.btn:not(.primary):active{transform:none!important}.btn.primary{border-color:var(--blue);background:var(--blue);color:#fff}.btn.primary:hover{border-color:var(--blue-dark);background:var(--blue-dark)}.btn:disabled{opacity:.4;cursor:default;transform:none!important}.btn:disabled::before,.btn:disabled:hover::before,.btn:disabled:active::before{display:none!important;opacity:0!important}.btn:disabled:hover,.btn:disabled:active{background:var(--mist)!important;color:#888!important;border-color:#000!important}.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .textbox,.select{width:100%;height:40px;padding:0 11px;border:1px solid #777;border-radius:0;background:#fff;color:#222;font-size:14px}.textbox:hover,.select:hover{border-color:#222}.textbox::placeholder{color:#888}.field{display:block;width:min(100%,380px)}.field+.field{margin-top:18px}.field-label{display:block;margin-bottom:7px;font-size:13px;color:#444}
 .choice-list{display:grid;gap:16px}.choice{display:flex;align-items:center;gap:11px;width:max-content;max-width:100%;font-size:14px;cursor:pointer}.choice input{width:18px;height:18px;margin:0;accent-color:var(--blue)}
-.switch-line{display:flex;align-items:center;gap:14px;margin:0 0 20px;font-size:14px}.switch{appearance:none;position:relative;width:46px;height:22px;margin:0;border:2px solid #666;border-radius:0;background:#fff;cursor:pointer;transition:background .14s,border-color .14s}.switch:after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;background:#666;transition:transform .16s cubic-bezier(.2,.8,.2,1),background .14s}.switch:checked{border-color:var(--blue);background:var(--blue)}.switch:checked:after{transform:translateX(24px);background:#fff}
+.switch-line{display:flex;align-items:center;gap:14px;margin:0 0 20px;font-size:14px}
 .range{width:min(100%,400px);accent-color:var(--blue)}.range-value{margin-left:12px;color:#555;font-size:13px;font-variant-numeric:tabular-nums}.progress{width:min(100%,420px);height:4px;background:#d8d8d8;overflow:hidden}.progress-fill{width:68%;height:100%;background:var(--blue)}.progress.indeterminate{position:relative}.progress.indeterminate .progress-fill{width:30%;animation:load 1.5s ease-in-out infinite}@keyframes load{from{transform:translateX(-110%)}to{transform:translateX(440%)}}
 .dialog-backdrop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgb(255 255 255 / 82%);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s}.dialog-backdrop.open{opacity:1;visibility:visible}.dialog{width:min(460px,100%);padding:34px 36px 26px;background:#fff;box-shadow:0 14px 48px rgb(0 0 0 / 19%);transform:translateY(16px) scale(.985);transition:transform .24s cubic-bezier(.2,.8,.2,1)}.dialog-backdrop.open .dialog{transform:translateY(0) scale(1)}.dialog h3{margin:0 0 14px;font-size:28px;font-weight:300;letter-spacing:-.04em}.dialog p{margin:0 0 28px;color:#555;font-size:14px;line-height:1.65}.dialog-actions{display:flex;justify-content:flex-end;gap:10px}
 .toast-container{position:fixed;top:12px;right:12px;z-index:100;width:min(360px,calc(100vw - 24px));display:flex;flex-direction:column;gap:10px;pointer-events:none}
@@ -112,18 +112,16 @@ textarea.input-control{min-height:108px;resize:vertical}
 .choice input[type="radio"]:checked:after{content:"";width:9px;height:9px;background:var(--blue);border-radius:50%;animation:moderoCheckPop .12s ease both}
 @keyframes moderoCheckPop{from{transform:scale(.65)}to{transform:scale(1)}}
 .choice input:disabled{opacity:.42;cursor:not-allowed}
-/* Metro-style toggle switch */
+/* Reworked Metro toggle switch */
 .switch-line{display:flex;align-items:center;gap:12px;margin:0 0 20px;font-size:14px;cursor:pointer}
-.switch{appearance:none;-webkit-appearance:none;position:relative;flex:0 0 48px;width:48px;height:24px;margin:0;padding:0;border:1px solid #777;border-radius:20px;background:#fff;cursor:pointer;outline:none;box-sizing:border-box;transition:background-color 150ms ease,border-color 150ms ease}
-.switch:after{content:"";position:absolute;width:22px;height:22px;left:1px;top:0;box-sizing:border-box;border:7px solid #555;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0 / 16%);transition:transform 150ms cubic-bezier(.2,.8,.2,1),background-color 150ms ease,border-color 150ms ease}
+.switch{appearance:none;-webkit-appearance:none;position:relative;display:inline-block;flex:0 0 48px;width:48px;height:24px;margin:0;padding:0;box-sizing:border-box;border:1px solid #666;border-radius:999px;background:#fff;cursor:pointer;outline:none;transition:background-color 150ms ease,border-color 150ms ease}
+.switch:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;box-sizing:border-box;border:0;border-radius:50%;background:radial-gradient(circle,#fff 0 1.5px,#555 1.6px);box-shadow:none;transition:transform 150ms cubic-bezier(.2,.8,.2,1),background-color 150ms ease}
 .switch:checked{border-color:var(--blue);background:var(--blue)}
-.switch:checked:after{transform:translateX(22px);background:#fff}
-/* The page currently uses an explicit light theme. Do not let the
-   operating system's dark preference turn this light-surface switch black. */
+.switch:checked:after{transform:translateX(22px);background:radial-gradient(circle,#fff 0 1.5px,#555 1.6px)}
 :root[data-theme="dark"] .switch:not(:checked){border-color:#aaa;background:#000}
-:root[data-theme="dark"] .switch:not(:checked):after{background:#fff}
+:root[data-theme="dark"] .switch:not(:checked):after{background:radial-gradient(circle,#fff 0 1.5px,#555 1.6px)}
 .switch:hover:not(:disabled){filter:brightness(.96)}
-.switch:focus-visible{outline:2px solid #111;outline-offset:3px}
+.switch:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .switch:disabled{opacity:.4;cursor:not-allowed}
 /* Slider and progress */
 .range-panel{width:100%;padding:22px 24px;background:#fff;border:1px solid var(--line)}
