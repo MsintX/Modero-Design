@@ -123,27 +123,52 @@ textarea.input-control{min-height:108px;resize:vertical}
 .switch:hover:not(:disabled){filter:brightness(.96)}
 .switch:focus-visible{outline:2px solid #111;outline-offset:3px}
 .switch:disabled{opacity:.4;cursor:not-allowed}
-/* Range and progress */
-.range{appearance:none;width:100%;height:26px;padding:0 4px;background:transparent;border:1px solid #000;border-radius:0;box-sizing:border-box;cursor:pointer}
-.range::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--blue) 0 var(--range-fill,50%),var(--line) var(--range-fill,50%) 100%)}
-.range::-moz-range-track{height:4px;background:linear-gradient(to right,var(--blue) 0 var(--range-fill,50%),var(--line) var(--range-fill,50%) 100%)}
-.range::-webkit-slider-thumb{appearance:none;width:14px;height:8px;border-radius:0;background:var(--blue);margin-top:-2px;border:1px solid #000;box-shadow:none}
-.range::-moz-range-thumb{width:14px;height:8px;border:1px solid #000;border-radius:0;background:var(--blue);box-shadow:none}
-.range-value{font-variant-numeric:tabular-nums;color:var(--blue);min-width:35px;text-align:right}
-.progress{height:6px;background:var(--line);overflow:hidden;width:100%;border:1px solid #000;border-radius:0;box-sizing:border-box}
-.progress-fill{display:block;height:100%;width:68%;background:var(--blue);transition:width .18s ease}
-.progress.indeterminate .progress-fill{width:35%;animation:moderoLoading 1.3s ease-in-out infinite}
-@keyframes moderoLoading{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
-/* Tabs and lists */
-.tabs{display:flex;border-bottom:2px solid var(--line);gap:0}
-.tabs .tab{border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-2px;background:transparent;color:var(--muted);padding:10px 15px;font-size:14px}
-.tabs .tab[aria-selected=true]{border-bottom-color:var(--blue);color:var(--text);font-weight:400}
-.tab-panel{min-height:74px;padding:16px 0 2px;color:#444;font-size:14px;line-height:1.6}
-.list-item{padding:12px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;min-height:0}
-.list-item:hover{background:var(--surface)}
-.list-item:last-child{border-bottom:0}
-.list-icon{width:34px;height:34px;display:grid;place-items:center;background:#e3f1fb;color:var(--blue);font-size:17px;flex:0 0 auto}
-.list-sub{display:block;color:var(--muted);font-size:12px}
+/* Slider and progress */
+.range-panel{width:100%;padding:22px 24px;background:#fff;border:1px solid var(--line)}
+.range-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.range-name{font-size:14px;font-weight:600;color:var(--text)}
+.range-value{min-width:54px;color:var(--blue);font-size:22px;font-weight:300;font-variant-numeric:tabular-nums;text-align:right}
+.range-track-wrap{padding:0 2px}
+.range{appearance:none;-webkit-appearance:none;display:block;width:100%;height:24px;margin:0;padding:0;background:transparent;cursor:pointer;outline:none}
+.range::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--blue) 0 var(--range-fill,68%),#d8d8d8 var(--range-fill,68%) 100%)}
+.range::-moz-range-track{height:4px;background:#d8d8d8}
+.range::-moz-range-progress{height:4px;background:var(--blue)}
+.range::-webkit-slider-thumb{appearance:none;width:14px;height:14px;margin-top:-5px;border:2px solid var(--blue);border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / 18%);transition:transform .12s ease}
+.range::-moz-range-thumb{width:10px;height:10px;border:2px solid var(--blue);border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / 18%);transition:transform .12s ease}
+.range:hover::-webkit-slider-thumb{transform:scale(1.14)}
+.range:hover::-moz-range-thumb{transform:scale(1.14)}
+.range:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
+.range-scale{display:flex;justify-content:space-between;margin-top:7px;color:#888;font-size:11px;font-variant-numeric:tabular-nums}
+.progress-stack{display:grid;gap:22px;width:100%}
+.progress-item{display:grid;gap:10px}
+.progress-meta{display:flex;justify-content:space-between;gap:12px;color:var(--text);font-size:13px}
+.progress-meta span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.progress{position:relative;width:100%;height:6px;overflow:hidden;background:#e4e4e4;border:0;border-radius:8px}
+.progress-fill{display:block;width:68%;height:100%;border-radius:inherit;background:var(--blue);transition:width .22s ease}
+.progress.indeterminate .progress-fill{width:30%;border-radius:8px;animation:moderoLoading 1.35s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes moderoLoading{0%{transform:translateX(-110%)}100%{transform:translateX(440%)}}
+@media(prefers-reduced-motion:reduce){.range::-webkit-slider-thumb,.range::-moz-range-thumb,.progress-fill{transition:none!important;animation:none!important}}
+/* Navigation and list */
+.navigation-panel{width:100%;background:#fff;border:1px solid var(--line)}
+.tabs{display:flex;gap:0;padding:0 18px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs .tab{position:relative;flex:0 0 auto;min-height:52px;padding:0 16px;border:0;border-bottom:3px solid transparent;margin:0 0 -1px;background:transparent;color:var(--muted);font-size:14px;white-space:nowrap;transition:color .14s ease,border-color .14s ease}
+.tabs .tab:hover{color:var(--text)}
+.tabs .tab[aria-selected=true]{border-bottom-color:var(--blue);color:var(--blue);font-weight:600}
+.tab-panel{min-height:112px;padding:22px 24px;color:#444;font-size:14px;line-height:1.7;animation:tabReveal .2s ease both}
+.tab-panel strong{display:block;margin-bottom:5px;color:var(--text);font-size:16px;font-weight:600}
+@keyframes tabReveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.list{width:100%;max-width:560px;background:#fff;border:1px solid var(--line)}
+.list-heading{padding:17px 18px 12px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em}
+.list-item{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:11px 16px;border:0;border-top:1px solid #ededed;background:#fff;color:var(--text);text-align:left;cursor:pointer;transition:background .14s ease}
+.list-item:hover{background:#f5f5f5}
+.list-item[aria-current=true]{background:#f0f8f7}
+.list-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;background:#e3f1ef;color:var(--blue);font-size:18px}
+.list-copy{display:grid;gap:4px;min-width:0}
+.list-name{font-size:14px;font-weight:600}
+.list-sub{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+.list-chevron{margin-left:auto;color:#888;font-size:20px;line-height:1}
+.list-item:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.tab-panel{animation:none!important}.tabs .tab,.list-item{transition:none!important}}
 /* Content dialog */
 .modal-backdrop{display:flex;visibility:hidden;pointer-events:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:50;align-items:center;justify-content:center;padding:0;opacity:0;transition:opacity .2s ease,visibility .2s ease}
 .modal-backdrop.open{visibility:visible;pointer-events:auto;opacity:1}
@@ -346,18 +371,31 @@ input[type="reset"],
     </div>
   </section>
   <section class="component" id="range">
-    <div class="component-heading"><span class="number">05</span><h2>滑块与进度</h2><p>连续数值与任务状态。通过位置、长度和运动传达变化，而非额外说明。</p></div>
+    <div class="component-heading"><span class="number">05</span><h2>滑块与进度</h2><p>滑块用于调整连续数值，进度条用于呈现任务状态。让数值、范围与完成程度一目了然。</p></div>
     <div class="stage">
-      <div class="demo"><p class="demo-label">数值调节</p><div class="demo-surface white"><input class="range" id="volume" type="range" min="0" max="100" value="68"><span class="range-value" id="volume-value">68</span></div><p class="demo-caption">拖动滑块调整数值。</p></div>
-      <div class="demo"><p class="demo-label">确定进度 · 68%</p><div class="demo-surface white" style="display:block;padding-top:32px"><div class="progress" role="progressbar" aria-label="下载进度" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill"></div></div><p class="demo-caption">任务进度可量化时，显示明确的完成比例。</p></div></div>
-      <div class="demo wide"><p class="demo-label">不确定进度 · 正在加载</p><div class="demo-surface"><div class="progress indeterminate" role="progressbar" aria-label="正在加载"><div class="progress-fill"></div></div></div></div>
+      <div class="demo wide"><p class="demo-label">数值调节</p><div class="range-panel">
+        <div class="range-heading"><span class="range-name">音量</span><output class="range-value" id="volume-value" for="volume">68</output></div>
+        <div class="range-track-wrap"><input class="range" id="volume" type="range" min="0" max="100" value="68" aria-label="音量"><div class="range-scale"><span>0</span><span>50</span><span>100</span></div></div>
+      </div><p class="demo-caption">拖动滑块或使用方向键调整数值。</p></div>
+      <div class="demo wide"><p class="demo-label">任务进度</p><div class="demo-surface white" style="display:block;padding:24px">
+        <div class="progress-stack">
+          <div class="progress-item"><div class="progress-meta"><span>正在下载更新</span><span>68%</span></div><div class="progress" role="progressbar" aria-label="下载进度" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:68%"></div></div></div>
+          <div class="progress-item"><div class="progress-meta"><span>正在检查更新</span><span>正在进行</span></div><div class="progress indeterminate" role="progressbar" aria-label="正在检查更新"><div class="progress-fill"></div></div></div>
+        </div>
+      </div></div>
     </div>
   </section>
   <section class="component" id="navigation">
-    <div class="component-heading"><span class="number">06</span><h2>导航与列表</h2><p>让导航服务于内容。选项卡负责切换视图，列表负责组织连续信息。</p></div>
+    <div class="component-heading"><span class="number">06</span><h2>导航与列表</h2><p>用枢轴导航切换内容视图，用清晰的列表层级组织入口与说明。</p></div>
     <div class="stage">
-      <div class="demo wide"><p class="demo-label">枢轴导航 / 选项卡</p><div class="demo-surface white" style="display:block"><div class="tabs" role="tablist" aria-label="示例选项卡"><button class="tab" role="tab" aria-selected="true" data-tab="overview">概览</button><button class="tab" role="tab" aria-selected="false" data-tab="details">详情</button><button class="tab" role="tab" aria-selected="false" data-tab="about">关于</button></div><div class="tab-panel" id="tab-panel" role="tabpanel">概览内容 — 当前部分的简要摘要。</div></div></div>
-      <div class="demo wide"><p class="demo-label">信息列表</p><div class="list"><div class="list-item"><span class="list-icon">▦</span><div><div class="list-name">开始</div><div class="list-sub">应用与动态磁贴</div></div></div><div class="list-item"><span class="list-icon">⚙</span><div><div class="list-name">设置</div><div class="list-sub">系统偏好设置</div></div></div></div></div>
+      <div class="demo wide"><p class="demo-label">枢轴导航</p><div class="navigation-panel"><div class="tabs" role="tablist" aria-label="示例选项卡">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="tab-panel" data-tab="overview">概览</button><button class="tab" role="tab" aria-selected="false" aria-controls="tab-panel" data-tab="details">详情</button><button class="tab" role="tab" aria-selected="false" aria-controls="tab-panel" data-tab="about">关于</button>
+      </div><div class="tab-panel" id="tab-panel" role="tabpanel" aria-live="polite"><strong>概览</strong>这里展示当前页面的主要信息与状态。</div></div></div>
+      <div class="demo wide"><p class="demo-label">分组列表</p><div class="list"><div class="list-heading">系统位置</div>
+        <button class="list-item" type="button" aria-current="true"><span class="list-icon">▦</span><span class="list-copy"><span class="list-name">开始</span><span class="list-sub">应用与动态磁贴</span></span><span class="list-chevron" aria-hidden="true">›</span></button>
+        <button class="list-item" type="button" aria-current="false"><span class="list-icon">⚙</span><span class="list-copy"><span class="list-name">设置</span><span class="list-sub">系统偏好设置</span></span><span class="list-chevron" aria-hidden="true">›</span></button>
+        <button class="list-item" type="button" aria-current="false"><span class="list-icon">⌕</span><span class="list-copy"><span class="list-name">搜索</span><span class="list-sub">查找应用、文件和设置</span></span><span class="list-chevron" aria-hidden="true">›</span></button>
+      </div><p class="demo-caption" id="list-selection">当前选择：开始</p></div>
     </div>
   </section>
   <section class="component" id="dialog-section">
@@ -456,9 +494,10 @@ const searchInput=document.getElementById('search-input');document.getElementByI
 const messageInput=document.getElementById('message-input');const messageCount=document.getElementById('message-count');messageInput.addEventListener('input',()=>messageCount.textContent=messageInput.value.length+' / 120');
 document.querySelectorAll('input[name="theme"]').forEach(radio=>radio.addEventListener('change',()=>{const names={light:'浅色主题',dark:'深色主题',system:'跟随系统'};document.getElementById('radio-value').textContent='当前选择：'+names[radio.value]}));
 const liveSwitch=document.getElementById('live-switch');liveSwitch.addEventListener('change',()=>document.getElementById('switch-value').textContent='动态磁贴当前处于'+(liveSwitch.checked?'开启':'关闭')+'状态。');
-const volume=document.getElementById('volume');volume.addEventListener('input',()=>document.getElementById('volume-value').textContent=volume.value);
-const tabCopy={overview:'概览内容 — 当前部分的简要摘要。',details:'详情内容 — 更多信息与设置。',about:'关于内容 — 此示例的相关信息。'};
-document.querySelectorAll('[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(item=>item.setAttribute('aria-selected',String(item===tab)));document.getElementById('tab-panel').textContent=tabCopy[tab.dataset.tab]}));
+const volume=document.getElementById('volume');const volumeValue=document.getElementById('volume-value');function updateRange(){const min=Number(volume.min)||0,max=Number(volume.max)||100,value=Number(volume.value);volume.style.setProperty('--range-fill',((value-min)/(max-min)*100)+'%');volumeValue.textContent=value;}volume.addEventListener('input',updateRange);updateRange();
+const tabCopy={overview:['概览','这里展示当前页面的主要信息与状态。'],details:['详情','查看更具体的项目内容、属性与相关说明。'],about:['关于','了解此功能的用途，以及 Modero 的设计说明。']};
+document.querySelectorAll('[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(item=>{const active=item===tab;item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1;});const panel=document.getElementById('tab-panel');panel.innerHTML='<strong>'+tabCopy[tab.dataset.tab][0]+'</strong>'+tabCopy[tab.dataset.tab][1];}));
+document.querySelectorAll('.list-item').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.list-item').forEach(row=>row.setAttribute('aria-current',String(row===item)));document.getElementById('list-selection').textContent='当前选择：'+item.querySelector('.list-name').textContent;}));
 const backdrop=document.getElementById('dialog-backdrop');const openDialog=()=>{backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false');document.getElementById('dialog-cancel').focus()};const closeDialog=()=>{backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true')};
 document.getElementById('dialog-open').addEventListener('click',openDialog);document.getElementById('dialog-open-secondary').addEventListener('click',openDialog);document.getElementById('dialog-cancel').addEventListener('click',closeDialog);document.getElementById('dialog-confirm').addEventListener('click',()=>{closeDialog();showToast('你选择了继续')});backdrop.addEventListener('click',event=>{if(event.target===backdrop)closeDialog()});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&backdrop.classList.contains('open'))closeDialog()});
 const navLinks=[...document.querySelectorAll('.indexbar a')];const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href')));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id))}),{rootMargin:'-20% 0px -65% 0px'});sections.forEach(section=>observer.observe(section));
