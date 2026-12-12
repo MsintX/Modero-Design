@@ -119,16 +119,18 @@ footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:fle
 @media(prefers-reduced-motion:reduce){.btn,.switch,.range,.progress-fill,.modal-backdrop,.dialog,.toast{animation:none!important;transition:none!important}}
 
 
-/* Button shape and secondary-button state feedback */
+/* Button shape and pressed-state feedback */
 button,
-input[type="button"],
-input[type="submit"],
+input[type="button],
+input[type="submit],
 input[type="reset"],
 .btn,
 .tab{
-  border-radius:10px!important;
+  border-radius:7px!important;
 }
-.btn:not(.primary):not(:disabled){
+
+/* Secondary buttons: subtle hover veil, tinted gradient while pressed. */
+.btn:not(:disabled){
   transition:
     transform .12s ease,
     color .12s ease,
@@ -155,9 +157,26 @@ input[type="reset"],
   opacity:1!important;
 }
 .btn:not(.primary):not(:disabled):not(:active){
-  background-image:none;
+  background-image:none!important;
 }
 
+/* Primary buttons keep their accent color, with a darker pressed gradient. */
+.btn.primary:not(:disabled){
+  transition:
+    transform .12s ease,
+    background-color .16s ease,
+    border-color .16s ease;
+}
+.btn.primary:not(:disabled):active{
+  background-color:var(--blue-dark)!important;
+  background-image:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12))!important;
+  border-color:var(--blue-dark)!important;
+  color:#fff!important;
+  transform:scale(.985);
+}
+.btn.primary:not(:disabled):not(:active){
+  background-image:none!important;
+}
 </style>
 </head>
 <body>
