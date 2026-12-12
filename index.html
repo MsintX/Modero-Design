@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0078d7">
 <title>Modero Design — 控件实验室</title>
 <style>
-:root{color-scheme:light;--blue:#0078d7;--blue-dark:#005a9e;--ink:#171717;--muted:#666;--line:#dedede;--paper:#fff;--mist:#f3f6f8;--font:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+:root{color-scheme:light;--blue:#009688;--blue-dark:#00796b;--ink:#171717;--muted:#666;--line:#dedede;--paper:#fff;--mist:#f3f6f8;--font:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:400;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}
 .masthead{height:54px;padding:0 5vw;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.mark{width:12px;height:12px;background:var(--blue)}.wordmark{font-size:14px;font-weight:650;letter-spacing:.08em}.mast-meta{margin-left:auto;color:#777;font-size:12px}
 .hero{position:relative;min-height:340px;padding:54px 8vw 48px;background:var(--mist);overflow:hidden}.hero:after{content:"M";position:absolute;right:8vw;top:-100px;font-size:440px;line-height:1;font-weight:700;letter-spacing:-.12em;color:rgb(0 120 215 / 5%);pointer-events:none}.hero-inner{position:relative;z-index:1;max-width:1100px}.kicker{margin:0 0 16px;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.16em}.hero h1{max-width:800px;margin:0;font-size:clamp(48px,8vw,100px);font-weight:300;letter-spacing:-.075em;line-height:.98}.hero-copy{max-width:600px;margin:24px 0 0;color:#505050;font-size:16px;line-height:1.65}.hero-foot{display:flex;align-items:center;gap:16px;margin-top:34px;color:#666;font-size:12px}.hero-rule{width:48px;height:2px;background:var(--blue)}
@@ -120,85 +120,50 @@ footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:fle
 
 
 /* Canonical button interaction states
-   Press feedback fills the button surface; text reverses while the border remains stable. */
-:root {
-  --modero-accent-top-rgb:0,120,215;
-  --modero-accent-bottom-rgb:0,90,158;
-}
-
-@property --modero-press-top-alpha {
-  syntax:"<number>";
-  inherits:false;
-  initial-value:0;
-}
-@property --modero-press-bottom-alpha {
-  syntax:"<number>";
-  inherits:false;
-  initial-value:0;
-}
-
-/* Use a scalable CSS radius rather than a hand-drawn/pixel-shaped corner. */
+   Pressing smoothly changes the solid background color; no spatial gradient is used. */
 button,
 input[type="button"],
 input[type="submit"],
 input[type="reset"],
 .btn {
-  border-radius:.45em!important;
+  border-radius:.5em!important;
+  -webkit-appearance:none;
+  appearance:none;
 }
 
 .btn {
   position:relative;
   isolation:isolate;
   transform:none!important;
+  overflow:hidden;
   font-weight:500;
   -webkit-font-smoothing:auto;
   -moz-osx-font-smoothing:auto;
   text-rendering:geometricPrecision;
-  --modero-press-top-rgb:var(--modero-accent-top-rgb);
-  --modero-press-bottom-rgb:var(--modero-accent-bottom-rgb);
-  --modero-press-top-alpha:0;
-  --modero-press-bottom-alpha:0;
-  background-image:linear-gradient(
-    to bottom,
-    rgba(var(--modero-press-top-rgb),var(--modero-press-top-alpha)),
-    rgba(var(--modero-press-bottom-rgb),var(--modero-press-bottom-alpha))
-  )!important;
-  background-repeat:no-repeat;
-  background-origin:border-box;
-  background-clip:padding-box;
-  transition:
-    --modero-press-top-alpha .14s ease,
-    --modero-press-bottom-alpha .14s ease,
-    color .14s ease;
+  background-image:none!important;
+  transition:background-color .16s ease,color .16s ease;
 }
 
-/* The gradient belongs to the button background, not an overlay on its text. */
-.btn::before {
-  content:none!important;
+/* Native CSS rounded corners; no image, pixel mask, or stepped clip-path. */
+.btn,
+.btn.primary {
+  border-radius:.5em!important;
 }
 
-/* Keep the hover treatment subtle. */
-.btn:not(.primary):not(:disabled):hover {
-  --modero-press-top-alpha:.055;
-  --modero-press-bottom-alpha:.03;
-}
-
-/* Secondary button: opaque theme gradient and reversed text on press. */
+/* Secondary button: solid accent fill and reversed text while pressed. */
 .btn:not(.primary):not(:disabled):active {
-  --modero-press-top-alpha:1;
-  --modero-press-bottom-alpha:1;
+  background-color:var(--blue)!important;
   color:#fff!important;
   transform:none!important;
 }
 
-/* Primary button: opaque blue gradient; its text is already reversed. */
+/* Primary button: move to the darker accent tone while pressed. */
 .btn.primary {
-  --modero-press-top-rgb:0,90,158;
-  --modero-press-bottom-rgb:0,120,215;
+  background-color:var(--blue);
+  color:#fff;
 }
 .btn.primary:not(:disabled):active {
-  --modero-press-top-alpha:1;
-  --modero-press-bottom-alpha:1;
+  background-color:var(--blue-dark)!important;
   color:#fff!important;
   transform:none!important;
 }
@@ -207,6 +172,7 @@ input[type="reset"],
 .btn:disabled {
   transform:none!important;
   transition:none!important;
+  background-image:none!important;
 }
 .btn:disabled::before {
   display:none!important;
