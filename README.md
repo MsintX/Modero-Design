@@ -10,7 +10,7 @@ The goal is not to borrow a few flat visual details or turn Metro into a generic
 
 ## Project status
 
-Early development. The repository currently contains an initial privacy-settings interface recreation. The design system, reusable components, and broader interaction patterns are not yet implemented.
+Early development. The repository currently starts with a Metro-style controls showcase. It provides interactive examples of buttons, text fields, selection controls, switches, sliders, progress indicators, navigation tabs, lists, and ContentDialog.
 
 ## Principles
 
@@ -31,14 +31,14 @@ No framework or build step is required for the current example.
 
 ## Getting started
 
-Open `index.html` in a modern browser. The current example is a standalone page.
+Open `index.html` in a modern browser. The controls showcase is a standalone page built with HTML, CSS, and vanilla JavaScript.
 
 ## Roadmap
 
-- [x] Initial Metro-inspired privacy settings page
+- [x] Initial Metro controls showcase
 - [ ] Establish typography and spacing foundations
 - [ ] Define color and theme tokens
-- [ ] Build buttons, switches, sliders, and other core controls
+- [x] Build initial buttons, switches, sliders, and other core controls
 - [ ] Recreate application bars and navigation patterns
 - [ ] Explore Live Tiles and tile layouts
 - [ ] Implement page transitions and motion principles
