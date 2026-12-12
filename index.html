@@ -118,6 +118,46 @@ footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:fle
 @media(max-width:560px){.dialog{padding:24px 18px}}
 @media(prefers-reduced-motion:reduce){.btn,.switch,.range,.progress-fill,.modal-backdrop,.dialog,.toast{animation:none!important;transition:none!important}}
 
+
+/* Button shape and secondary-button state feedback */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+.btn,
+.tab{
+  border-radius:10px!important;
+}
+.btn:not(.primary):not(:disabled){
+  transition:
+    transform .12s ease,
+    color .12s ease,
+    border-color .12s ease,
+    background-color .16s ease;
+}
+.btn:not(.primary):not(:disabled)::before{
+  background:rgba(0,0,0,.065);
+  opacity:0;
+  transition:opacity .14s ease;
+}
+.btn:not(.primary):not(:disabled):hover::before{
+  opacity:1;
+}
+.btn:not(.primary):not(:disabled):active{
+  background-color:#e5e5e5!important;
+  background-image:linear-gradient(rgba(0,0,0,.075),rgba(0,0,0,.075))!important;
+  color:#222!important;
+  border-color:#000!important;
+  transform:scale(.985);
+}
+.btn:not(.primary):not(:disabled):active::before{
+  background:linear-gradient(rgba(0,0,0,.045),rgba(0,0,0,.045));
+  opacity:1!important;
+}
+.btn:not(.primary):not(:disabled):not(:active){
+  background-image:none;
+}
+
 </style>
 </head>
 <body>
