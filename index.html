@@ -49,9 +49,16 @@ footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:fle
 .btn.primary::before{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;background:var(--button-hover-mask-primary);opacity:0;pointer-events:none;transition:opacity .14s ease}
 .btn.primary:hover:not(:disabled)::before{opacity:1}
 .btn.primary:active::before{opacity:0!important}
-/* Secondary buttons tint their own transparent surface so the overlay remains visible. */
-.btn:not(.primary):hover:not(:disabled){background-color:var(--button-hover-mask-secondary)!important}
-.btn:not(.primary):active{background-color:var(--blue)!important}
+/* Secondary button hover mask: inset shadow is painted above the transparent surface
+   and below the button text, so it remains visible on every demo background. */
+.btn:not(.primary):hover:not(:disabled){
+  background-color:transparent!important;
+  box-shadow:inset 0 0 0 999px var(--button-hover-mask-secondary)!important
+}
+.btn:not(.primary):active{
+  background-color:var(--blue)!important;
+  box-shadow:none!important
+}
 .btn:not(.primary):active{transform:none!important}
 .btn.primary{border:2px solid #000;border-radius:0;background:var(--blue);color:#fff}
 .btn.primary:hover{background:var(--blue);border-color:#000}
@@ -156,7 +163,7 @@ input[type="reset"],
   -moz-osx-font-smoothing:auto;
   text-rendering:geometricPrecision;
   background-image:none!important;
-  transition:background-color .16s ease,color .16s ease,transform .14s cubic-bezier(.2,.8,.2,1);
+  transition:background-color .16s ease,box-shadow .14s ease,color .16s ease,transform .14s cubic-bezier(.2,.8,.2,1);
 }
 
 /* Keep the rounded edge on the button and its overlay; let the browser rasterize the native curve. */
