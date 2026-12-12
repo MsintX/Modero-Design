@@ -266,14 +266,15 @@ input[type="reset"],
 .modero-select.open .modero-select-chevron{transform:translateY(2px) rotate(225deg)}
 .modero-select-menu{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:15;display:block;padding:5px;background:#fff;border:2px solid #000;border-radius:9px;box-shadow:0 8px 22px rgba(0,0,0,.16);max-height:220px;overflow:auto;transform-origin:top center;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-5px) scale(.99);transition:opacity .16s ease,transform .2s cubic-bezier(.2,.8,.2,1),visibility 0s linear .2s}
 .modero-select.open .modero-select-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1);transition:opacity .16s ease,transform .2s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.modero-select-option{display:block;width:100%;min-height:36px;padding:8px 10px;border:0;border-radius:5px;background:transparent;color:var(--text);font:400 14px/1.4 var(--font);text-align:left;cursor:default;transition:background-color .12s ease}
-.modero-select-option:hover,.modero-select-option:focus-visible{background:rgba(0,0,0,.07);outline:none}
-.modero-select-option[aria-selected=true]{background:rgba(0,0,0,.07);color:var(--text)}
-.modero-select-option[aria-selected=true]:hover,.modero-select-option[aria-selected=true]:focus-visible{background:rgba(0,0,0,.14)}
+.modero-select-option{position:relative;isolation:isolate;display:block;width:100%;min-height:36px;padding:8px 10px;border:0;border-radius:5px;background:transparent;color:var(--text);font:400 14px/1.4 var(--font);text-align:left;cursor:default;outline:none}
+.modero-select-option::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:rgba(0,0,0,.08);opacity:0;pointer-events:none;transition:opacity .12s ease}
+.modero-select-option:hover::before,.modero-select-option:focus-visible::before{opacity:1}
+.modero-select-option[aria-selected=true]::before{opacity:1;background:rgba(0,0,0,.07)}
+.modero-select-option[aria-selected=true]:hover::before,.modero-select-option[aria-selected=true]:focus-visible::before{background:rgba(0,0,0,.14)}
 @media(prefers-color-scheme:dark){
-  .modero-select-option:hover,.modero-select-option:focus-visible{background:rgba(255,255,255,.12)}
-  .modero-select-option[aria-selected=true]{background:rgba(255,255,255,.12);color:var(--text)}
-  .modero-select-option[aria-selected=true]:hover,.modero-select-option[aria-selected=true]:focus-visible{background:rgba(255,255,255,.2)}
+  .modero-select-option::before{background:rgba(255,255,255,.12)}
+  .modero-select-option[aria-selected=true]::before{background:rgba(255,255,255,.12)}
+  .modero-select-option[aria-selected=true]:hover::before,.modero-select-option[aria-selected=true]:focus-visible::before{background:rgba(255,255,255,.2)}
 }
 @media(prefers-reduced-motion:reduce){.modero-select-chevron,.modero-select-menu,.modero-select-option{animation:none!important;transition:none!important}}
 
