@@ -337,27 +337,87 @@ body{background:#edf1f3;color:#17232b;font-family:var(--font)}
 @media(max-width:1050px){.app-shell{grid-template-columns:200px minmax(0,1fr)}.canvas{padding-left:26px;padding-right:26px}.component{padding:19px}.stage{grid-template-columns:1fr}#inputs .input-showcase{grid-template-columns:1fr}}
 @media(max-width:720px){.app-shell{display:block}.sidebar{position:relative;height:auto;padding:14px 16px 10px}.brand{padding:0 4px 13px}.sidebar-label,.sidebar-bottom{display:none}.indexbar{display:flex;gap:4px;overflow-x:auto;padding:0 0 3px}.indexbar a{flex:none;padding:9px 10px;border-left:0;border-bottom:2px solid transparent;font-size:12px}.indexbar a.active{border-bottom-color:#00c2aa}.nav-index{display:none}.topbar{height:46px;padding:0 18px}.canvas{padding:24px 16px}.page-intro{padding:6px 0 24px}.intro-stamp{width:58px;height:58px}.component-grid{grid-template-columns:1fr;gap:13px}.component,#inputs,#range,#dialog-section{grid-column:auto}.component{padding:18px}.stage,#range .stage{grid-template-columns:1fr}#inputs .input-showcase{grid-template-columns:1fr}.workspace-footer{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.indexbar a{transition:none}}
+
+/* WinUI Gallery-inspired navigation and sample-page layout */
+body{background:#f7f7f7;color:#1b1b1b}
+.app-shell{grid-template-columns:260px minmax(0,1fr);background:#fafafa}
+.sidebar{background:#f3f3f3;color:#1b1b1b;border-right:1px solid #e5e5e5;padding:18px 12px 14px;gap:0}
+.brand{min-height:52px;padding:0 10px 18px;gap:10px;color:#1b1b1b}
+.brand-symbol{width:32px;height:32px;border-radius:7px;background:#0078d4;font-size:18px}
+.brand strong{font-size:14px;font-weight:600;letter-spacing:0}
+.brand small{font-size:11px;letter-spacing:0;color:#707070}
+.gallery-search{height:34px;display:flex;align-items:center;gap:8px;margin:0 4px 22px;padding:0 10px;border:1px solid #d1d1d1;border-radius:5px;background:#fff;color:#666}
+.gallery-search:focus-within{border-color:#0078d4;outline:1px solid #0078d4}
+.gallery-search>span{font-size:20px;line-height:1}
+.gallery-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#1b1b1b;font-size:12px}
+.sidebar-label{padding:0 12px 7px;color:#616161;font-size:11px;font-weight:600;letter-spacing:0}
+.category-label{margin-top:22px}
+.indexbar{gap:2px}
+.indexbar a{min-height:34px;padding:7px 10px;border:0;border-radius:4px;color:#333;font-size:12px;gap:12px}
+.indexbar a:hover{background:#e9e9e9;color:#111}
+.indexbar a.active{border:0;background:#e5f1fb;color:#005a9e;font-weight:600}
+.nav-glyph{width:17px;flex:0 0 17px;color:#626262;text-align:center;font-size:15px;line-height:1}
+.indexbar a.active .nav-glyph{color:#005a9e}
+.sidebar-bottom{margin-top:auto;padding:13px 10px 3px;border-top:1px solid #e1e1e1;color:#666;font-size:10px}
+.status-dot{background:#0f9d58;box-shadow:none}
+.topbar{height:48px;padding:0 34px;background:#fff;border-bottom:1px solid #e5e5e5}
+.breadcrumb{font-size:12px;font-weight:400;color:#666}
+.breadcrumb span{padding:0 8px;color:#aaa}
+.crumb-app{color:#333;font-weight:600}
+.topbar-meta{font-size:11px;letter-spacing:0;color:#666}
+.version-chip{border-radius:4px;background:#f0f0f0;color:#555}
+.canvas{max-width:1500px;padding:30px 34px 40px}
+.page-intro{padding:8px 0 25px;border-bottom:1px solid #e5e5e5;margin-bottom:22px}
+.eyebrow{margin-bottom:8px;color:#666;font-size:10px;letter-spacing:.1em}
+.page-intro h1{font-size:30px;font-weight:600;letter-spacing:-.025em;color:#1b1b1b}
+.page-intro p:last-child{margin-top:8px;color:#666;font-size:12px}
+.component-grid{display:block}
+.component{display:block;margin:0 0 28px;padding:0 0 26px;background:transparent;border:0;border-bottom:1px solid #e5e5e5;box-shadow:none;scroll-margin-top:18px}
+.component-heading{display:flex;align-items:baseline;gap:10px;margin:0 0 15px}
+.number{margin:0;color:#777;font-size:11px;font-weight:500}
+.component-heading h2{font-size:20px;font-weight:600;letter-spacing:-.02em;color:#1b1b1b}
+.component-heading p{margin:0 0 0 5px;color:#777;font-size:11px}
+.stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.demo-label{margin-bottom:8px;color:#555;font-size:11px;font-weight:600;letter-spacing:0}
+.demo-surface{min-height:90px;padding:18px;background:#f0f0f0;border-radius:6px;gap:10px}
+.demo-surface.white{background:#fff;border:1px solid #e5e5e5;border-radius:6px}
+.demo-caption{color:#777;font-size:11px}
+#inputs .stage{grid-template-columns:1fr}
+#inputs .input-showcase{grid-template-columns:repeat(2,minmax(0,1fr))}
+#inputs .input-panel,#range .range-panel{border:1px solid #e5e5e5;border-radius:6px;box-shadow:0 1px 2px #00000008}
+#switches .stage,#choices .stage{grid-template-columns:repeat(2,minmax(0,1fr))}
+#switches .demo-surface,#choices .demo-surface{min-height:130px}
+#range .stage{grid-template-columns:repeat(2,minmax(0,1fr))}
+#dialog-section .stage{grid-template-columns:1fr}
+.workspace-footer{border-color:#e5e5e5;color:#777}
+@media(max-width:900px){.app-shell{grid-template-columns:220px minmax(0,1fr)}.canvas{padding:24px 22px}.topbar{padding:0 22px}}
+@media(max-width:720px){.app-shell{display:block}.sidebar{position:relative;height:auto;padding:12px 14px 8px;border-right:0;border-bottom:1px solid #e5e5e5}.brand{padding:0 4px 12px}.gallery-search{margin-bottom:10px}.sidebar-label,.sidebar-bottom{display:none}.indexbar{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}.indexbar a{flex:none;padding:8px 10px}.category-label{display:none}.topbar{padding:0 16px}.canvas{padding:20px 16px}.page-intro{padding-bottom:18px}.component-heading{display:flex;flex-wrap:wrap;gap:8px}.component-heading p{flex-basis:100%;margin-left:0}.stage,#range .stage,#switches .stage,#choices .stage{grid-template-columns:1fr}#inputs .input-showcase{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="app-shell">
   <aside class="sidebar">
-    <a class="brand" href="#" aria-label="Modero Design 首页"><span class="brand-symbol">M</span><span><strong>MODERO</strong><small>DESIGN WORKSPACE</small></span></a>
-    <div class="sidebar-label">组件目录</div>
+    <a class="brand" href="#" aria-label="Modero Design 首页"><span class="brand-symbol">M</span><span><strong>Modero Design</strong><small>控件画廊</small></span></a>
+    <label class="gallery-search"><span aria-hidden="true">⌕</span><input id="gallery-search" type="search" placeholder="搜索控件" autocomplete="off"></label>
+    <div class="sidebar-label">开始</div>
     <nav class="indexbar" aria-label="组件导航">
-      <a class="active" href="#buttons"><span class="nav-index">01</span><span>按钮</span></a>
-      <a href="#inputs"><span class="nav-index">02</span><span>文本输入</span></a>
-      <a href="#choices"><span class="nav-index">03</span><span>选择控件</span></a>
-      <a href="#switches"><span class="nav-index">04</span><span>切换开关</span></a>
-      <a href="#range"><span class="nav-index">05</span><span>滑块与进度</span></a>
-      <a href="#dialog-section"><span class="nav-index">06</span><span>内容对话框</span></a>
+      <a class="active" href="#buttons"><span class="nav-glyph">⌂</span><span>所有控件</span></a>
     </nav>
-    <div class="sidebar-bottom"><span class="status-dot"></span>交互预览环境</div>
+    <div class="sidebar-label category-label">控件</div>
+    <nav class="indexbar" aria-label="控件分类">
+      <a href="#buttons"><span class="nav-glyph">▣</span><span>按钮</span></a>
+      <a href="#inputs"><span class="nav-glyph">▤</span><span>文本输入</span></a>
+      <a href="#choices"><span class="nav-glyph">☑</span><span>选择控件</span></a>
+      <a href="#switches"><span class="nav-glyph">◉</span><span>切换开关</span></a>
+      <a href="#range"><span class="nav-glyph">⌁</span><span>滑块与进度</span></a>
+      <a href="#dialog-section"><span class="nav-glyph">▢</span><span>内容对话框</span></a>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span>所有示例均可交互</div>
   </aside>
   <div class="workspace">
-    <header class="topbar"><div class="breadcrumb">工作区 <span>/</span> 控件库</div><div class="topbar-meta"><span>MODERO UI</span><span class="version-chip">实验版本 01</span></div></header>
+    <header class="topbar"><div class="breadcrumb"><span class="crumb-app">Modero Design</span><span>/</span><span id="current-category">所有控件</span></div><div class="topbar-meta"><span>交互组件参考</span><span class="version-chip">预览</span></div></header>
     <main class="canvas">
-      <section class="page-intro"><div><p class="eyebrow">DESIGN SYSTEM / COMPONENTS</p><h1>控件库<span>。</span></h1><p>探索每个组件的状态、行为与细节。所有示例均可直接交互。</p></div><div class="intro-stamp"><span>MD</span><small>MODERO<br>DESIGN</small></div></section>
+      <section class="page-intro"><div><p class="eyebrow">MODERO DESIGN / GALLERY</p><h1>所有控件</h1><p>浏览控件示例，查看不同状态，并直接体验交互行为。</p></div></section>
       <div class="component-grid">
         <section class="component" id="buttons">
     <div class="component-heading"><span class="number">01</span><h2>按钮</h2><p>明确表达操作层级。主要操作使用强调色，其余操作保持克制。</p></div>
@@ -529,6 +589,23 @@ const volume=document.getElementById('volume');const volumeValue=document.getEle
 const backdrop=document.getElementById('dialog-backdrop');const openDialog=()=>{backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false');document.getElementById('dialog-cancel').focus()};const closeDialog=()=>{backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true')};
 document.getElementById('dialog-open').addEventListener('click',openDialog);document.getElementById('dialog-open-secondary').addEventListener('click',openDialog);document.getElementById('dialog-cancel').addEventListener('click',closeDialog);document.getElementById('dialog-confirm').addEventListener('click',()=>{closeDialog();showToast('你选择了继续')});backdrop.addEventListener('click',event=>{if(event.target===backdrop)closeDialog()});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&backdrop.classList.contains('open'))closeDialog()});
 const navLinks=[...document.querySelectorAll('.indexbar a')];const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href')));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id))}),{rootMargin:'-20% 0px -65% 0px'});sections.forEach(section=>observer.observe(section));
+
+const gallerySearch=document.getElementById('gallery-search');
+gallerySearch.addEventListener('input',()=>{
+  const query=gallerySearch.value.trim().toLocaleLowerCase();
+  document.querySelectorAll('.sidebar .indexbar a[href^="#"]').forEach(link=>{
+    const target=document.querySelector(link.getAttribute('href'));
+    link.hidden=!!query&&!((link.textContent+' '+(target?.textContent||'')).toLocaleLowerCase().includes(query));
+  });
+});
+document.querySelectorAll('.sidebar .indexbar a[href^="#"]').forEach(link=>{
+  link.addEventListener('click',()=>{
+    document.querySelectorAll('.sidebar .indexbar a').forEach(item=>item.classList.remove('active'));
+    link.classList.add('active');
+    const label=document.getElementById('current-category');
+    if(label)label.textContent=link.textContent.trim();
+  });
+});
 </script>
 </body>
 </html>
