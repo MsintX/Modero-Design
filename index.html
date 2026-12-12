@@ -126,7 +126,7 @@ input[type="button"],
 input[type="submit"],
 input[type="reset"],
 .btn {
-  border-radius:.5em!important;
+  border-radius:12px!important;
   -webkit-appearance:none;
   appearance:none;
 }
@@ -141,20 +141,20 @@ input[type="reset"],
   -moz-osx-font-smoothing:auto;
   text-rendering:geometricPrecision;
   background-image:none!important;
-  transition:background-color .16s ease,color .16s ease;
+  transition:background-color .16s ease,color .16s ease,transform .14s cubic-bezier(.2,.8,.2,1);
 }
 
 /* Native CSS rounded corners; no image, pixel mask, or stepped clip-path. */
 .btn,
 .btn.primary {
-  border-radius:.5em!important;
+  border-radius:12px!important;
 }
 
 /* Secondary button: solid accent fill and reversed text while pressed. */
 .btn:not(.primary):not(:disabled):active {
   background-color:var(--blue)!important;
   color:#fff!important;
-  transform:none!important;
+  transform:scale(.98)!important;
 }
 
 /* Primary button: move to the darker accent tone while pressed. */
@@ -165,7 +165,7 @@ input[type="reset"],
 .btn.primary:not(:disabled):active {
   background-color:var(--blue-dark)!important;
   color:#fff!important;
-  transform:none!important;
+  transform:scale(.98)!important;
 }
 
 /* Disabled controls never enter hover or pressed states. */
