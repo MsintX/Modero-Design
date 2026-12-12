@@ -120,11 +120,22 @@ footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:fle
 
 
 /* Canonical button interaction states
-   The pressed state overlays the accent color on the existing button surface.
-   The button box stays fixed so text never shifts or gets rescaled. */
+   Animate a theme-colored gradient in the button's background paint layer.
+   Text and borders remain above the background and keep their original colors. */
 :root {
   --accent-rgb:0,120,215;
   --accent-dark-rgb:0,90,158;
+}
+
+@property --press-top-alpha {
+  syntax:"<number>";
+  inherits:false;
+  initial-value:0;
+}
+@property --press-bottom-alpha {
+  syntax:"<number>";
+  inherits:false;
+  initial-value:0;
 }
 
 button,
@@ -140,74 +151,65 @@ input[type="reset"],
   position:relative;
   isolation:isolate;
   transform:none!important;
+  --button-press-rgb:var(--accent-rgb);
+  --press-top-alpha:0;
+  --press-bottom-alpha:0;
+  background-image:linear-gradient(
+    to bottom,
+    rgba(var(--button-press-rgb),var(--press-top-alpha)),
+    rgba(var(--button-press-rgb),var(--press-bottom-alpha))
+  )!important;
+  background-repeat:no-repeat;
+  background-origin:border-box;
+  background-clip:border-box;
   transition:
+    --press-top-alpha .14s ease,
+    --press-bottom-alpha .14s ease,
     background-color .14s ease,
-    color .14s ease,
-    border-color .14s ease,
     box-shadow .14s ease;
 }
 
+/* The old pseudo-element sat behind the button's own background.
+   Remove it: the gradient above is painted by the button itself. */
 .btn::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  opacity:0;
-  background:transparent;
-  transition:opacity .13s ease;
+  content:none!important;
 }
 
-/* Secondary button: subtle accent hover, then a clear accent-color gradient. */
-.btn:not(.primary):not(:disabled)::before {
-  background:rgba(var(--accent-rgb),.055);
-}
-.btn:not(.primary):not(:disabled):hover::before {
-  opacity:1;
+/* Secondary button: theme color overlays the full existing background. */
+.btn:not(.primary):not(:disabled):hover {
+  --press-top-alpha:.055;
+  --press-bottom-alpha:.03;
 }
 .btn:not(.primary):not(:disabled):active {
-  background-color:var(--accent-soft)!important;
-  background-image:none!important;
-  color:#12344a!important;
-  border-color:var(--blue)!important;
-  box-shadow:inset 0 1px 2px rgba(var(--accent-dark-rgb),.18)!important;
-  transform:none!important;
-}
-.btn:not(.primary):not(:disabled):active::before {
-  display:block!important;
-  background:linear-gradient(
+  background-color:transparent!important;
+  background-image:linear-gradient(
     to bottom,
     rgba(var(--accent-rgb),.24),
     rgba(var(--accent-rgb),.10)
-  );
-  opacity:1!important;
+  )!important;
+  --press-top-alpha:.24;
+  --press-bottom-alpha:.10;
+  color:var(--text)!important;
+  transform:none!important;
 }
 
-/* Primary button: overlay a darker shade from the same accent color family. */
-.btn.primary:not(:disabled) {
-  background-color:var(--blue);
+/* Primary button: keep its blue base and overlay a darker accent gradient. */
+.btn.primary {
+  --button-press-rgb:var(--accent-dark-rgb);
 }
 .btn.primary:not(:disabled):hover {
   background-color:var(--blue-dark);
 }
-.btn.primary:not(:disabled)::before {
-  background:linear-gradient(
+.btn.primary:not(:disabled):active {
+  background-color:var(--blue-dark)!important;
+  background-image:linear-gradient(
     to bottom,
     rgba(var(--accent-dark-rgb),.34),
     rgba(var(--accent-dark-rgb),.16)
-  );
-}
-.btn.primary:not(:disabled):active {
-  background-color:var(--blue)!important;
-  background-image:none!important;
-  color:#fff!important;
-  border-color:var(--blue-dark)!important;
-  box-shadow:inset 0 1px 3px rgba(var(--accent-dark-rgb),.24)!important;
+  )!important;
+  --press-top-alpha:.34;
+  --press-bottom-alpha:.16;
   transform:none!important;
-}
-.btn.primary:not(:disabled):active::before {
-  display:block!important;
-  opacity:1!important;
 }
 
 /* Disabled controls never enter the hover or pressed treatment. */
