@@ -392,12 +392,21 @@ body{background:#f7f7f7;color:#1b1b1b}
 .workspace-footer{border-color:#e5e5e5;color:#777}
 @media(max-width:900px){.app-shell{grid-template-columns:220px minmax(0,1fr)}.canvas{padding:24px 22px}.topbar{padding:0 22px}}
 @media(max-width:720px){.app-shell{display:block}.sidebar{position:relative;height:auto;padding:12px 14px 8px;border-right:0;border-bottom:1px solid #e5e5e5}.brand{padding:0 4px 12px}.gallery-search{margin-bottom:10px}.sidebar-label,.sidebar-bottom{display:none}.indexbar{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}.indexbar a{flex:none;padding:8px 10px}.category-label{display:none}.topbar{padding:0 16px}.canvas{padding:20px 16px}.page-intro{padding-bottom:18px}.component-heading{display:flex;flex-wrap:wrap;gap:8px}.component-heading p{flex-basis:100%;margin-left:0}.stage,#range .stage,#switches .stage,#choices .stage{grid-template-columns:1fr}#inputs .input-showcase{grid-template-columns:1fr}}
+
+/* Sidebar identity */
+.brand{display:block;min-height:0;margin:0;padding:5px 10px 0;color:#1b1b1b}
+.brand strong{display:block;font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.author-link{display:inline-block;margin:7px 10px 22px;color:#0067b8;font-size:11px;text-decoration:none}
+.author-link:hover{text-decoration:underline}
+.author-link:focus-visible{outline:2px solid #0078d4;outline-offset:3px;border-radius:2px}
+@media(max-width:720px){.brand{padding:0 4px}.brand strong{font-size:16px}.author-link{margin:5px 4px 12px}}
 </style>
 </head>
 <body>
 <div class="app-shell">
   <aside class="sidebar">
-    <a class="brand" href="#" aria-label="Modero Design 首页"><span class="brand-symbol">M</span><span><strong>Modero Design</strong><small>控件画廊</small></span></a>
+    <div class="brand"><strong>Modero Design Gallery</strong></div>
+    <a class="author-link" href="https://github.com/MsintX" target="_blank" rel="noopener noreferrer">查看作者的 Github 首页</a>
     <label class="gallery-search"><span aria-hidden="true">⌕</span><input id="gallery-search" type="search" placeholder="搜索控件" autocomplete="off"></label>
     <div class="sidebar-label">开始</div>
     <nav class="indexbar" aria-label="组件导航">
