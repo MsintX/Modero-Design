@@ -184,8 +184,8 @@ input[type="reset"],
   background-color:transparent!important;
   background-image:linear-gradient(
     to bottom,
-    rgba(var(--accent-rgb),.24),
-    rgba(var(--accent-rgb),.10)
+    rgba(var(--accent-rgb),var(--press-top-alpha)),
+    rgba(var(--accent-rgb),var(--press-bottom-alpha))
   )!important;
   --press-top-alpha:.24;
   --press-bottom-alpha:.10;
@@ -204,8 +204,8 @@ input[type="reset"],
   background-color:var(--blue-dark)!important;
   background-image:linear-gradient(
     to bottom,
-    rgba(var(--accent-dark-rgb),.34),
-    rgba(var(--accent-dark-rgb),.16)
+    rgba(var(--accent-dark-rgb),var(--press-top-alpha)),
+    rgba(var(--accent-dark-rgb),var(--press-bottom-alpha))
   )!important;
   --press-top-alpha:.34;
   --press-bottom-alpha:.16;
