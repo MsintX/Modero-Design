@@ -121,61 +121,65 @@ footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:fle
 
 /* Button shape and pressed-state feedback */
 button,
-input[type="button],
-input[type="submit],
+input[type="button"],
+input[type="submit"],
 input[type="reset"],
 .btn,
-.tab{
+.tab {
   border-radius:7px!important;
 }
 
-/* Secondary buttons: subtle hover veil, tinted gradient while pressed. */
-.btn:not(:disabled){
+/* Secondary buttons: subtle hover veil, clearly visible pressed surface. */
+.btn:not(.primary):not(:disabled) {
   transition:
     transform .12s ease,
     color .12s ease,
     border-color .12s ease,
-    background-color .16s ease;
+    background-color .16s ease,
+    box-shadow .12s ease;
 }
-.btn:not(.primary):not(:disabled)::before{
+.btn:not(.primary):not(:disabled)::before {
   background:rgba(0,0,0,.065);
   opacity:0;
   transition:opacity .14s ease;
 }
-.btn:not(.primary):not(:disabled):hover::before{
+.btn:not(.primary):not(:disabled):hover::before {
   opacity:1;
 }
-.btn:not(.primary):not(:disabled):active{
-  background-color:#e5e5e5!important;
-  background-image:linear-gradient(rgba(0,0,0,.075),rgba(0,0,0,.075))!important;
+.btn:not(.primary):not(:disabled):active {
+  background:linear-gradient(to bottom,#d0d0d0 0%,#e8e8e8 100%)!important;
   color:#222!important;
   border-color:#000!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.16)!important;
   transform:scale(.985);
 }
-.btn:not(.primary):not(:disabled):active::before{
-  background:linear-gradient(rgba(0,0,0,.045),rgba(0,0,0,.045));
-  opacity:1!important;
+.btn:not(.primary):not(:disabled):active::before {
+  display:none!important;
+  opacity:0!important;
 }
-.btn:not(.primary):not(:disabled):not(:active){
+.btn:not(.primary):not(:disabled):not(:active) {
   background-image:none!important;
+  box-shadow:none;
 }
 
-/* Primary buttons keep their accent color, with a darker pressed gradient. */
-.btn.primary:not(:disabled){
+/* Primary buttons retain blue, with a darker pressed gradient. */
+.btn.primary:not(:disabled) {
   transition:
     transform .12s ease,
     background-color .16s ease,
-    border-color .16s ease;
+    border-color .16s ease,
+    box-shadow .12s ease;
 }
-.btn.primary:not(:disabled):active{
-  background-color:var(--blue-dark)!important;
-  background-image:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12))!important;
-  border-color:var(--blue-dark)!important;
+.btn.primary:not(:disabled):active {
+  background:linear-gradient(to bottom,#00518f 0%,#087bc7 100%)!important;
+  border-color:#004b83!important;
   color:#fff!important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.22)!important;
   transform:scale(.985);
 }
-.btn.primary:not(:disabled):not(:active){
+.btn.primary:not(:disabled):not(:active) {
   background-image:none!important;
+  box-shadow:none;
 }
 </style>
 </head>
