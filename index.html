@@ -46,9 +46,9 @@ footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:fle
 }
 /* Buttons */
 .btn{position:relative;isolation:isolate;min-height:36px;padding:5px 16px;border:2px solid #000;border-radius:0;background:transparent;color:var(--text);font-size:14px;overflow:hidden;transition:transform .1s ease,color .1s ease,border-color .1s ease}
-.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--button-hover-mask);opacity:0;pointer-events:none;transition:opacity .14s ease}
-.btn:hover:not(:disabled)::before{opacity:1}
-.btn:active::before{opacity:0!important}
+.btn:not(.primary)::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--button-hover-mask);opacity:0;pointer-events:none;transition:opacity .14s ease}
+.btn:not(.primary):hover:not(:disabled)::before{opacity:1}
+.btn:not(.primary):active::before{opacity:0!important}
 .btn:not(.primary):active{transform:none!important}
 .btn.primary{border:2px solid #000;border-radius:0;background:var(--blue);color:#fff}
 .btn.primary:hover{background:var(--blue);border-color:#000}
