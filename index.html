@@ -26,6 +26,98 @@ footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:fle
 @media(max-width:760px){.masthead{padding:0 22px}.hero{padding:44px 24px 42px;min-height:300px}.hero:after{right:-20px;top:5px;font-size:240px}.hero h1{font-size:58px}.indexbar{padding:0 14px}.indexbar-label{display:none}main{padding:0 24px 65px}.introline{display:block;padding:34px 0 25px}.introline p{margin-top:8px}.component{grid-template-columns:1fr;gap:28px;padding:42px 0}.component-heading h2{max-width:none}.component-heading p{max-width:500px}.stage{gap:24px 18px}.demo-surface{padding:18px}.component-heading{display:grid;grid-template-columns:42px 1fr;column-gap:12px}.number{grid-row:1/3;margin:5px 0}.component-heading h2{grid-column:2}.component-heading p{grid-column:2;margin-top:9px}footer{padding:22px 24px;display:block}footer span{display:block;margin-top:5px}}
 @media(max-width:480px){.stage{grid-template-columns:1fr}.demo.wide{grid-column:auto}.hero h1{font-size:48px}.hero-copy{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Square Design control skin — temporarily used as the visual reference. */
+:root{
+  --accent:var(--blue);
+  --accent-hover:var(--blue-dark);
+  --accent-soft:#dceefb;
+  --panel:#fff;
+  --surface:#f5f5f5;
+  --text:#222;
+  --muted:#666;
+  --subtle:#888;
+  --line:#ccc;
+  --line-strong:#777;
+  --success:#008a00;
+  --warning:#f2c811;
+  --danger:#e51400;
+  --shadow:0 8px 24px rgba(0,0,0,.16);
+}
+/* Buttons */
+.btn{position:relative;isolation:isolate;min-height:36px;padding:5px 16px;border:2px solid #000;border-radius:0;background:transparent;color:var(--text);font-size:14px;overflow:hidden;transition:transform .1s ease,color .1s ease,border-color .1s ease}
+.btn:not(.primary)::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.62);opacity:0;transition:none}
+.btn:not(.primary):hover::before{opacity:1}
+.btn:not(.primary):active::before{opacity:0!important}
+.btn:not(.primary):active{background:#000!important;background-image:none!important;color:#fff!important;border-color:#000!important;transform:scale(.985)}
+.btn.primary{border:2px solid #000;border-radius:0;background:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue);border-color:#000}
+.btn.primary:active{background:#000!important;color:#fff!important;border-color:#000!important;transform:scale(.985)}
+.btn:disabled{background:var(--surface)!important;background-image:none!important;color:#888!important;border:2px solid #000!important;opacity:.48;cursor:not-allowed;transition:none!important;animation:none!important;transform:none!important;box-shadow:none!important}
+.btn:disabled::before,.btn:disabled:hover::before,.btn:disabled:active::before{display:none!important;opacity:0!important}
+.btn:disabled:hover,.btn:disabled:active{background:var(--surface)!important;color:#888!important;border-color:#000!important;transform:none!important;box-shadow:none!important}
+/* Text fields */
+.textbox,.select{width:100%;height:40px;min-height:40px;padding:0 11px;border:1px solid #777;border-radius:0;background:#fff;color:#222;font-size:14px;outline:none}
+.textbox:hover,.select:hover{border-color:#222}
+.textbox:focus,.select:focus{border-color:var(--blue);outline:none}
+.textbox::placeholder{color:#888}
+.textbox:disabled,.select:disabled{background:var(--surface);opacity:.42}
+/* Checkbox and radio */
+.choice{display:flex;align-items:center;gap:9px;min-height:27px;cursor:pointer;font-size:14px}
+.choice input{appearance:none;width:19px;height:19px;flex:0 0 19px;margin:0;border:2px solid #333;border-radius:0;background:#fff;display:grid;place-items:center;cursor:pointer;transition:none}
+.choice input:hover{border-color:var(--blue);box-shadow:inset 0 0 0 2px #dceefb}
+.choice input:checked{background:#fff;border-color:var(--blue)}
+.choice input[type="checkbox"]:checked:after{content:"";width:16px;height:11px;background:var(--blue);clip-path:polygon(0 45%,14% 25%,38% 52%,82% 0,100% 16%,40% 100%);transform:none;animation:none}
+.choice input[type="radio"]{border-radius:50%;position:relative}
+.choice input[type="radio"]:checked{background:#fff;border-color:var(--blue);box-shadow:inset 0 0 0 3px #fff}
+.choice input[type="radio"]:checked:after{content:"";width:9px;height:9px;background:var(--blue);border-radius:50%;animation:moderoCheckPop .12s ease both}
+@keyframes moderoCheckPop{from{transform:scale(.65)}to{transform:scale(1)}}
+.choice input:disabled{opacity:.42;cursor:not-allowed}
+/* Toggle switch */
+.switch-line{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-size:14px;cursor:pointer}
+.switch{appearance:none;position:relative;flex:0 0 44px;width:44px;height:22px;margin:0;border:2px solid #000;border-radius:0;background:#fff;cursor:pointer;transition:background .12s,border-color .12s;box-sizing:border-box}
+.switch:after{content:"";position:absolute;width:14px;height:14px;left:2px;top:2px;background:#666;transition:transform .12s,background .12s}
+.switch:checked{background:var(--blue);border-color:#000}
+.switch:checked:after{background:#fff;transform:translateX(20px)}
+.switch:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.switch:disabled{opacity:.4}
+/* Range and progress */
+.range{appearance:none;width:100%;height:26px;padding:0 4px;background:transparent;border:1px solid #000;border-radius:0;box-sizing:border-box;cursor:pointer}
+.range::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--blue) 0 var(--range-fill,50%),var(--line) var(--range-fill,50%) 100%)}
+.range::-moz-range-track{height:4px;background:linear-gradient(to right,var(--blue) 0 var(--range-fill,50%),var(--line) var(--range-fill,50%) 100%)}
+.range::-webkit-slider-thumb{appearance:none;width:14px;height:8px;border-radius:0;background:var(--blue);margin-top:-2px;border:1px solid #000;box-shadow:none}
+.range::-moz-range-thumb{width:14px;height:8px;border:1px solid #000;border-radius:0;background:var(--blue);box-shadow:none}
+.range-value{font-variant-numeric:tabular-nums;color:var(--blue);min-width:35px;text-align:right}
+.progress{height:6px;background:var(--line);overflow:hidden;width:100%;border:1px solid #000;border-radius:0;box-sizing:border-box}
+.progress-fill{display:block;height:100%;width:68%;background:var(--blue);transition:width .18s ease}
+.progress.indeterminate .progress-fill{width:35%;animation:moderoLoading 1.3s ease-in-out infinite}
+@keyframes moderoLoading{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+/* Tabs and lists */
+.tabs{display:flex;border-bottom:2px solid var(--line);gap:0}
+.tabs .tab{border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-2px;background:transparent;color:var(--muted);padding:10px 15px;font-size:14px}
+.tabs .tab[aria-selected=true]{border-bottom-color:var(--blue);color:var(--text);font-weight:400}
+.tab-panel{min-height:74px;padding:16px 0 2px;color:#444;font-size:14px;line-height:1.6}
+.list-item{padding:12px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;min-height:0}
+.list-item:hover{background:var(--surface)}
+.list-item:last-child{border-bottom:0}
+.list-icon{width:34px;height:34px;display:grid;place-items:center;background:#e3f1fb;color:var(--blue);font-size:17px;flex:0 0 auto}
+.list-sub{display:block;color:var(--muted);font-size:12px}
+/* Content dialog */
+.modal-backdrop{display:flex;visibility:hidden;pointer-events:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:50;align-items:center;justify-content:center;padding:0;opacity:0;transition:opacity .2s ease,visibility .2s ease}
+.modal-backdrop.open{visibility:visible;pointer-events:auto;opacity:1}
+.dialog{background:#fff;color:#222;width:100%;max-width:none;max-height:75vh;overflow:auto;padding:28px max(24px,calc((100% - 860px)/2));box-shadow:var(--shadow);border:0;border-radius:0;transform:none;opacity:0;transition:opacity .2s ease}
+.modal-backdrop.open .dialog{transform:none;opacity:1}
+.dialog h3{font-size:24px;font-weight:700;margin:0 0 10px;letter-spacing:0}
+.dialog p{color:var(--muted);margin:0 0 24px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px}
+.dialog-actions .btn{min-width:82px}
+@media(max-width:560px){.dialog{padding:24px 18px}}
+/* Toast: Square-style notification surface, retaining Modero's existing trigger. */
+.toast{position:fixed;top:12px;right:0;left:auto;bottom:auto;z-index:100;min-height:72px;width:min(360px,calc(100vw - 8px));padding:12px 14px;background:var(--blue);color:#fff;border:0;border-radius:0;box-shadow:1px 1px 2px rgba(0,0,0,.32);font-size:14px;line-height:1.45;text-align:left;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:560px){.dialog{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){.btn,.switch,.range,.progress-fill,.modal-backdrop,.dialog,.toast{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -92,7 +184,7 @@ footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:fle
   </section>
 </main>
 <footer><span>MODERO DESIGN</span><span>继承 Metro 的思想，探索自己的表达。</span></footer>
-<div class="dialog-backdrop" id="dialog-backdrop" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-description"><h3 id="dialog-title">请确认此操作</h3><p id="dialog-description">这是 Modero 内容对话框的交互示例。你可以在这里呈现重要信息，或让用户在继续之前作出选择。</p><div class="dialog-actions"><button class="btn" id="dialog-cancel">取消</button><button class="btn primary" id="dialog-confirm">继续</button></div></section></div>
+<div class="modal-backdrop" id="dialog-backdrop" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-description"><h3 id="dialog-title">请确认此操作</h3><p id="dialog-description">这是 Modero 内容对话框的交互示例。你可以在这里呈现重要信息，或让用户在继续之前作出选择。</p><div class="dialog-actions"><button class="btn" id="dialog-cancel">取消</button><button class="btn primary" id="dialog-confirm">继续</button></div></section></div>
 <div class="toast" id="toast" role="status" aria-live="polite">操作已完成</div>
 <script>
 const toast=document.getElementById('toast');let toastTimer;
