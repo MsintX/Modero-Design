@@ -44,6 +44,33 @@ footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:fle
   --danger:#e51400;
   --shadow:0 8px 24px rgba(0,0,0,.16);
 }
+
+/* Input section */
+.input-showcase{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);gap:24px;align-items:start}
+.input-panel{min-width:0;padding:22px;background:#fff;border:1px solid var(--line)}
+.input-panel-title{margin:0 0 20px;font-size:14px;font-weight:650;color:var(--text)}
+.input-field{display:block;margin:0 0 20px}
+.input-field:last-child{margin-bottom:0}
+.input-label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;color:var(--text);font-size:13px;font-weight:600}
+.input-hint{margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.input-control{display:block;width:100%;min-height:42px;padding:9px 12px;border:1px solid var(--line-strong);border-radius:5px;background:#fff;color:var(--text);font:400 14px/1.45 var(--font);outline:none;transition:border-color .14s ease,box-shadow .14s ease,background-color .14s ease}
+.input-control:hover:not(:disabled){border-color:#333}
+.input-control:focus{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent)}
+.input-control::placeholder{color:#929292;opacity:1}
+.input-control:disabled{background:#f1f1f1;color:#888;border-color:#ccc;cursor:not-allowed}
+.input-control[aria-invalid=true]{border-color:var(--danger)}
+.input-control[aria-invalid=true]:focus{box-shadow:0 0 0 2px rgba(229,20,0,.14)}
+textarea.input-control{min-height:108px;resize:vertical}
+.input-with-action{display:flex;align-items:stretch;gap:8px}
+.input-with-action .input-control{min-width:0}
+.input-action{flex:0 0 auto;min-width:42px;padding:0 12px;border:1px solid var(--line-strong);border-radius:5px;background:#fff;color:var(--text);font-size:13px}
+.input-action:hover{background:var(--surface)}
+.input-state{display:flex;align-items:center;gap:8px;margin-top:20px;padding:12px 14px;background:var(--surface);color:var(--muted);font-size:12px;line-height:1.5}
+.input-state-mark{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--accent)}
+.input-state.error .input-state-mark{background:var(--danger)}
+.input-count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:11px;font-weight:400}
+@media(max-width:760px){.input-showcase{grid-template-columns:1fr}.input-panel{padding:18px}}
+
 /* Buttons */
 .btn{position:relative;isolation:isolate;min-height:36px;padding:5px 16px;border:2px solid #000;border-radius:0;background:transparent;color:var(--text);font-size:14px;overflow:hidden;transition:transform .1s ease,color .1s ease,border-color .1s ease}
 .btn.primary::before{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;background:var(--button-hover-mask-primary);opacity:0;pointer-events:none;transition:opacity .14s ease}
@@ -223,10 +250,24 @@ input[type="reset"],
     </div>
   </section>
   <section class="component" id="inputs">
-    <div class="component-heading"><span class="number">02</span><h2>文本输入</h2><p>输入控件不需要多余装饰。边界、焦点与占位文本负责传达状态。</p></div>
+    <div class="component-heading"><span class="number">02</span><h2>文本输入</h2><p>让输入状态清晰、可预测。标签说明字段用途，边框与辅助信息负责反馈状态。</p></div>
     <div class="stage">
-      <div class="demo"><p class="demo-label">单行文本</p><div class="demo-surface white" style="display:block"><label class="field"><span class="field-label">显示名称</span><input class="textbox" placeholder="输入一些内容"></label><label class="field"><span class="field-label">禁用状态</span><input class="textbox" value="此字段不可编辑" disabled></label></div></div>
-      <div class="demo"><p class="demo-label">选项选择</p><div class="demo-surface" style="display:block"><label class="field"><span class="field-label">选择系统版本</span><select class="select" id="sample-select"><option>Windows 8</option><option>Windows 8.1</option><option>Windows 10</option><option>Windows Phone</option></select></label><p class="demo-caption" id="select-value">当前选择：Windows 8</p></div></div>
+      <div class="demo wide"><p class="demo-label">基础输入</p><div class="input-showcase">
+        <div class="input-panel">
+          <p class="input-panel-title">文本字段</p>
+          <label class="input-field"><span class="input-label">显示名称</span><input class="input-control" id="display-name" type="text" placeholder="输入你的名称"><span class="input-hint">这是其他用户看到的名称。</span></label>
+          <label class="input-field"><span class="input-label">搜索内容</span><span class="input-with-action"><input class="input-control" id="search-input" type="search" placeholder="搜索设置或内容"><button class="input-action" id="clear-search" type="button" aria-label="清空搜索">清空</button></span></label>
+          <label class="input-field"><span class="input-label">补充说明 <span class="input-count" id="message-count">0 / 120</span></span><textarea class="input-control" id="message-input" maxlength="120" placeholder="输入一段简短说明……"></textarea></label>
+        </div>
+        <div class="input-panel">
+          <p class="input-panel-title">字段状态</p>
+          <label class="input-field"><span class="input-label">电子邮箱</span><input class="input-control" type="email" value="name@example.com"><span class="input-hint">正常状态 · 可编辑</span></label>
+          <label class="input-field"><span class="input-label">必填字段</span><input class="input-control" type="text" value="尚未填写" aria-invalid="true"><span class="input-hint" style="color:var(--danger)">错误状态 · 请检查输入内容</span></label>
+          <label class="input-field"><span class="input-label">系统标识</span><input class="input-control" type="text" value="此字段不可编辑" disabled><span class="input-hint">禁用状态 · 暂不可修改</span></label>
+          <div class="input-state"><span class="input-state-mark"></span><span>焦点状态使用强调色描边；错误与禁用状态有独立反馈。</span></div>
+        </div>
+      </div></div>
+      <div class="demo wide"><p class="demo-label">下拉选择</p><div class="demo-surface white" style="display:block"><label class="input-field" style="max-width:440px"><span class="input-label">选择系统版本</span><select class="input-control" id="sample-select"><option>Windows 8</option><option>Windows 8.1</option><option>Windows 10</option><option>Windows Phone</option></select><span class="input-hint" id="select-value">当前选择：Windows 8</span></label></div></div>
     </div>
   </section>
   <section class="component" id="choices">
@@ -272,7 +313,7 @@ input[type="reset"],
 const toast=document.getElementById('toast');let toastTimer;
 function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1900)}
 document.getElementById('toast-button').addEventListener('click',()=>showToast('操作已完成'));
-const select=document.getElementById('sample-select');select.addEventListener('change',()=>document.getElementById('select-value').textContent='当前选择：'+select.value);
+const select=document.getElementById('sample-select');select.addEventListener('change',()=>document.getElementById('select-value').textContent='当前选择：'+select.value);\nconst searchInput=document.getElementById('search-input');document.getElementById('clear-search').addEventListener('click',()=>{searchInput.value='';searchInput.focus()});\nconst messageInput=document.getElementById('message-input');const messageCount=document.getElementById('message-count');messageInput.addEventListener('input',()=>messageCount.textContent=messageInput.value.length+' / 120');
 document.querySelectorAll('input[name="theme"]').forEach(radio=>radio.addEventListener('change',()=>{const names={light:'浅色主题',dark:'深色主题',system:'跟随系统'};document.getElementById('radio-value').textContent='当前选择：'+names[radio.value]}));
 const liveSwitch=document.getElementById('live-switch');liveSwitch.addEventListener('change',()=>document.getElementById('switch-value').textContent='动态磁贴当前处于'+(liveSwitch.checked?'开启':'关闭')+'状态。');
 const volume=document.getElementById('volume');volume.addEventListener('input',()=>document.getElementById('volume-value').textContent=volume.value);
