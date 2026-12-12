@@ -120,8 +120,13 @@ footer{padding:26px 8vw;background:#f4f4f4;color:#888;font-size:12px;display:fle
 
 
 /* Canonical button interaction states
-   Keep the button box fixed so glyphs are never scaled during a press.
-   A separate overlay fades in while pressed and fades out on release. */
+   The pressed state overlays the accent color on the existing button surface.
+   The button box stays fixed so text never shifts or gets rescaled. */
+:root {
+  --accent-rgb:0,120,215;
+  --accent-dark-rgb:0,90,158;
+}
+
 button,
 input[type="button"],
 input[type="submit"],
@@ -153,28 +158,32 @@ input[type="reset"],
   transition:opacity .13s ease;
 }
 
-/* Secondary button: a faint hover veil and a shaded press gradient. */
+/* Secondary button: subtle accent hover, then a clear accent-color gradient. */
 .btn:not(.primary):not(:disabled)::before {
-  background:rgba(0,0,0,.055);
+  background:rgba(var(--accent-rgb),.055);
 }
 .btn:not(.primary):not(:disabled):hover::before {
   opacity:1;
 }
 .btn:not(.primary):not(:disabled):active {
-  background-color:#e5e5e5!important;
+  background-color:var(--accent-soft)!important;
   background-image:none!important;
-  color:#222!important;
-  border-color:#000!important;
-  box-shadow:inset 0 1px 2px rgba(0,0,0,.16)!important;
+  color:#12344a!important;
+  border-color:var(--blue)!important;
+  box-shadow:inset 0 1px 2px rgba(var(--accent-dark-rgb),.18)!important;
   transform:none!important;
 }
 .btn:not(.primary):not(:disabled):active::before {
   display:block!important;
-  background:linear-gradient(to bottom,rgba(0,0,0,.12),rgba(255,255,255,.28));
+  background:linear-gradient(
+    to bottom,
+    rgba(var(--accent-rgb),.24),
+    rgba(var(--accent-rgb),.10)
+  );
   opacity:1!important;
 }
 
-/* Primary button: retain the blue surface beneath a darker press gradient. */
+/* Primary button: overlay a darker shade from the same accent color family. */
 .btn.primary:not(:disabled) {
   background-color:var(--blue);
 }
@@ -182,14 +191,18 @@ input[type="reset"],
   background-color:var(--blue-dark);
 }
 .btn.primary:not(:disabled)::before {
-  background:linear-gradient(to bottom,rgba(0,0,0,.27),rgba(0,0,0,.06));
+  background:linear-gradient(
+    to bottom,
+    rgba(var(--accent-dark-rgb),.34),
+    rgba(var(--accent-dark-rgb),.16)
+  );
 }
 .btn.primary:not(:disabled):active {
-  background-color:#0063a8!important;
+  background-color:var(--blue)!important;
   background-image:none!important;
   color:#fff!important;
-  border-color:#004b83!important;
-  box-shadow:inset 0 1px 3px rgba(0,0,0,.22)!important;
+  border-color:var(--blue-dark)!important;
+  box-shadow:inset 0 1px 3px rgba(var(--accent-dark-rgb),.24)!important;
   transform:none!important;
 }
 .btn.primary:not(:disabled):active::before {
