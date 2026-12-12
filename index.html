@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0078d7">
-<title>Modero Design — Controls</title>
+<title>Modero Design — 控件展示</title>
 <style>
 :root {
   color-scheme: light;
@@ -116,89 +116,89 @@ footer { padding: 20px 7.2vw 28px; border-top: 1px solid #e5e5e5; color: #888; f
 <header class="topbar">
   <span class="brand-mark" aria-hidden="true"></span>
   <span class="brand">MODERO DESIGN</span>
-  <span class="topbar-note">HTML · CSS · JavaScript / Preview</span>
+  <span class="topbar-note">HTML · CSS · JavaScript / 预览</span>
 </header>
 <header class="hero">
-  <p class="eyebrow">Design system / 01</p>
-  <h1>Controls</h1>
+  <p class="eyebrow">设计系统 / 01</p>
+  <h1>控件展示</h1>
   <p>Metro 风格控件展示。这里不是某个具体应用的界面，而是用于观察、体验和验证 Modero Design 基础控件的交互实验场。</p>
 </header>
 <div class="page">
   <nav class="sidebar" aria-label="控件目录">
-    <p class="sidebar-label">Components</p>
-    <a class="active" href="#buttons">Buttons</a>
-    <a href="#inputs">Text fields</a>
-    <a href="#choices">Selection</a>
-    <a href="#switches">Toggle</a>
+    <p class="sidebar-label">控件目录</p>
+    <a class="active" href="#buttons" >按钮</a>
+    <a href="#inputs" >文本输入</a>
+    <a href="#choices" >选择控件</a>
+    <a href="#switches" >切换开关</a>
     <a href="#range">Range & progress</a>
-    <a href="#navigation">Navigation</a>
-    <a href="#dialog-section">ContentDialog</a>
+    <a href="#navigation" >导航</a>
+    <a href="#dialog-section" >内容对话框</a>
   </nav>
   <main class="content">
     <section class="section" id="buttons">
-      <div class="section-head"><span class="section-index">01</span><h2>Buttons</h2></div>
+      <div class="section-head"><span class="section-index">01</span><h2>按钮</h2></div>
       <p class="section-desc">简洁、直接的矩形按钮。强调色只用于主要操作，次要操作保持轻量。</p>
       <div class="demo-grid">
-        <div class="demo"><h3 class="demo-title">Button styles</h3><div class="button-row"><button class="btn primary" type="button">Primary</button><button class="btn" type="button">Secondary</button><button class="btn" type="button" disabled>Disabled</button></div></div>
-        <div class="demo"><h3 class="demo-title">Button interaction</h3><div class="button-row"><button class="btn primary" id="toast-button" type="button">Show notification</button><button class="btn" type="button" id="dialog-open">Open dialog</button></div><p class="demo-note">点击按钮体验即时反馈与轻量通知。</p></div>
+        <div class="demo"><h3 class="demo-title">按钮样式</h3><div class="button-row"><button class="btn primary" type="button">主要按钮</button><button class="btn" type="button">次要按钮</button><button class="btn" type="button" disabled>不可用</button></div></div>
+        <div class="demo"><h3 class="demo-title">按钮交互</h3><div class="button-row"><button class="btn primary" id="toast-button" type="button">显示通知</button><button class="btn" type="button" id="dialog-open">打开对话框</button></div><p class="demo-note">点击按钮体验即时反馈与轻量通知。</p></div>
       </div>
     </section>
     <section class="section" id="inputs">
-      <div class="section-head"><span class="section-index">02</span><h2>Text fields</h2></div>
+      <div class="section-head"><span class="section-index">02</span><h2>文本输入</h2></div>
       <p class="section-desc">输入区域保持清晰边界，聚焦时使用系统强调色提示当前操作位置。</p>
       <div class="demo-grid">
-        <div class="demo"><h3 class="demo-title">Text input</h3><div class="field-stack"><label><span class="field-label">Your name</span><input class="textbox" type="text" placeholder="Enter text"></label><label><span class="field-label">Disabled</span><input class="textbox" type="text" value="Unavailable" disabled></label></div></div>
-        <div class="demo"><h3 class="demo-title">Select</h3><label class="field-stack"><span class="field-label">Choose an option</span><select class="select" id="sample-select"><option>Windows 8</option><option>Windows 8.1</option><option>Windows 10</option><option>Windows Phone</option></select></label><p class="demo-note" id="select-value">当前选择：Windows 8</p></div>
+        <div class="demo"><h3 class="demo-title">文本输入框</h3><div class="field-stack"><label><span class="field-label">你的名称</span><input class="textbox" type="text" placeholder="请输入内容"></label><label><span class="field-label">不可用</span><input class="textbox" type="text" value="当前不可用" disabled></label></div></div>
+        <div class="demo"><h3 class="demo-title">下拉选择框</h3><label class="field-stack"><span class="field-label">选择一个选项</span><select class="select" id="sample-select"><option>Windows 8</option><option>Windows 8.1</option><option>Windows 10</option><option>Windows Phone</option></select></label><p class="demo-note" id="select-value">当前选择：Windows 8</p></div>
       </div>
     </section>
     <section class="section" id="choices">
-      <div class="section-head"><span class="section-index">03</span><h2>Selection controls</h2></div>
+      <div class="section-head"><span class="section-index">03</span><h2>选择控件</h2></div>
       <p class="section-desc">复选框适合独立开关多个选项，单选按钮用于互斥选择。</p>
       <div class="demo-grid">
-        <div class="demo"><h3 class="demo-title">Checkboxes</h3><div class="choice-list"><label class="choice"><input type="checkbox" checked> Show notifications</label><label class="choice"><input type="checkbox"> Sync settings</label><label class="choice"><input type="checkbox" disabled> Disabled option</label></div></div>
-        <div class="demo"><h3 class="demo-title">Radio buttons</h3><div class="choice-list"><label class="choice"><input type="radio" name="theme" value="light" checked> Light theme</label><label class="choice"><input type="radio" name="theme" value="dark"> Dark theme</label><label class="choice"><input type="radio" name="theme" value="system"> Follow system</label></div><p class="demo-note" id="radio-value">当前选择：Light theme</p></div>
+        <div class="demo"><h3 class="demo-title">复选框</h3><div class="choice-list"><label class="choice"><input type="checkbox" checked> 显示通知</label><label class="choice"><input type="checkbox"> 同步设置</label><label class="choice"><input type="checkbox" disabled> 不可用选项</label></div></div>
+        <div class="demo"><h3 class="demo-title">单选按钮</h3><div class="choice-list"><label class="choice"><input type="radio" name="theme" value="light" checked> 浅色主题</label><label class="choice"><input type="radio" name="theme" value="dark"> 深色主题</label><label class="choice"><input type="radio" name="theme" value="system"> 跟随系统</label></div><p class="demo-note" id="radio-value">当前选择：Light theme</p></div>
       </div>
     </section>
     <section class="section" id="switches">
-      <div class="section-head"><span class="section-index">04</span><h2>Toggle switches</h2></div>
+      <div class="section-head"><span class="section-index">04</span><h2>切换开关</h2></div>
       <p class="section-desc">用于立即生效的双态设置。开关状态可以直接点击切换，也支持键盘操作。</p>
       <div class="demo-grid">
-        <div class="demo"><h3 class="demo-title">Switch states</h3><label class="switch-row"><input class="switch" type="checkbox" checked> Wi-Fi</label><label class="switch-row"><input class="switch" type="checkbox"> Bluetooth</label><label class="switch-row"><input class="switch" type="checkbox" disabled> Airplane mode</label></div>
-        <div class="demo"><h3 class="demo-title">Switch value</h3><label class="switch-row"><input class="switch" id="live-switch" type="checkbox"> Enable live tile</label><p class="demo-note" id="switch-value">Live tile is off.</p></div>
+        <div class="demo"><h3 class="demo-title">开关状态</h3><label class="switch-row"><input class="switch" type="checkbox" checked >无线网络</label><label class="switch-row"><input class="switch" type="checkbox" >蓝牙</label><label class="switch-row"><input class="switch" type="checkbox" disabled >飞行模式</label></div>
+        <div class="demo"><h3 class="demo-title">开关状态反馈</h3><label class="switch-row"><input class="switch" id="live-switch" type="checkbox"> 启用动态磁贴</label><p class="demo-note" id="switch-value">动态磁贴已关闭。</p></div>
       </div>
     </section>
     <section class="section" id="range">
       <div class="section-head"><span class="section-index">05</span><h2>Range & progress</h2></div>
       <p class="section-desc">滑块和进度指示器用于表达连续数值与任务状态。</p>
       <div class="demo-grid">
-        <div class="demo"><h3 class="demo-title">Slider</h3><input class="range" id="volume" type="range" min="0" max="100" value="68"><span class="range-value" id="volume-value">68</span><p class="demo-note">拖动滑块调整数值。</p></div>
-        <div class="demo"><h3 class="demo-title">Progress indicators</h3><div class="progress" role="progressbar" aria-label="Download progress" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill"></div></div><p class="demo-note">Determinate · 68%</p><div class="progress indeterminate" style="margin-top:22px" role="progressbar" aria-label="Loading"><div class="progress-fill"></div></div><p class="demo-note">Indeterminate · Loading</p></div>
+        <div class="demo"><h3 class="demo-title">滑块</h3><input class="range" id="volume" type="range" min="0" max="100" value="68"><span class="range-value" id="volume-value">68</span><p class="demo-note">拖动滑块调整数值。</p></div>
+        <div class="demo"><h3 class="demo-title">进度指示器</h3><div class="progress" role="progressbar" aria-label="下载进度" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill"></div></div><p class="demo-note">确定进度 · 68%</p><div class="progress indeterminate" style="margin-top:22px" role="progressbar" aria-label="正在加载"><div class="progress-fill"></div></div><p class="demo-note">不确定进度 · 正在加载</p></div>
       </div>
     </section>
     <section class="section" id="navigation">
-      <div class="section-head"><span class="section-index">06</span><h2>Navigation</h2></div>
+      <div class="section-head"><span class="section-index">06</span><h2>导航</h2></div>
       <p class="section-desc">轻量级选项卡与列表，用于切换内容和呈现连续信息。</p>
       <div class="demo-grid">
-        <div class="demo"><h3 class="demo-title">Pivot / Tabs</h3><div class="tabs" role="tablist" aria-label="Sample tabs"><button class="tab" role="tab" aria-selected="true" data-tab="overview">Overview</button><button class="tab" role="tab" aria-selected="false" data-tab="details">Details</button><button class="tab" role="tab" aria-selected="false" data-tab="about">About</button></div><div class="tab-panel" id="tab-panel" role="tabpanel">Overview content — a quick summary of this section.</div></div>
-        <div class="demo"><h3 class="demo-title">List</h3><div class="sample-list"><div class="list-item"><span class="list-icon">▦</span><div class="list-copy"><div class="list-name">Start</div><div class="list-sub">Your apps and live tiles</div></div></div><div class="list-item"><span class="list-icon">⚙</span><div class="list-copy"><div class="list-name">Settings</div><div class="list-sub">System preferences</div></div></div></div></div>
+        <div class="demo"><h3 class="demo-title">枢轴导航 / 选项卡</h3><div class="tabs" role="tablist" aria-label="示例选项卡"><button class="tab" role="tab" aria-selected="true" data-tab="overview">概览</button><button class="tab" role="tab" aria-selected="false" data-tab="details">详情</button><button class="tab" role="tab" aria-selected="false" data-tab="about">关于</button></div><div class="tab-panel" id="tab-panel" role="tabpanel">概览内容 — 当前部分的简要摘要。</div></div>
+        <div class="demo"><h3 class="demo-title">列表</h3><div class="sample-list"><div class="list-item"><span class="list-icon">▦</span><div class="list-copy"><div class="list-name">开始</div><div class="list-sub">应用与动态磁贴</div></div></div><div class="list-item"><span class="list-icon">⚙</span><div class="list-copy"><div class="list-name">设置</div><div class="list-sub">系统偏好设置</div></div></div></div></div>
       </div>
     </section>
     <section class="section" id="dialog-section">
-      <div class="section-head"><span class="section-index">07</span><h2>ContentDialog</h2></div>
+      <div class="section-head"><span class="section-index">07</span><h2>内容对话框</h2></div>
       <p class="section-desc">模态对话框示例。白色遮罩、垂直矩形内容区域，以及带缓动的进入和退出过渡。</p>
-      <div class="button-row"><button class="btn primary" type="button" id="dialog-open-secondary">Show ContentDialog</button></div>
+      <div class="button-row"><button class="btn primary" type="button" id="dialog-open-secondary">显示内容对话框</button></div>
     </section>
   </main>
 </div>
-<footer>Modero Design · A Modern Interpretation of Metro Design</footer>
+<footer>Modero Design · 现代 Metro 设计语言的再诠释</footer>
 <div class="dialog-backdrop" id="dialog-backdrop" aria-hidden="true">
   <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-description">
-    <h3 id="dialog-title">A moment, please.</h3>
-    <p id="dialog-description">This is a ContentDialog sample. Use it to present a short message or ask the user to make a decision.</p>
-    <div class="dialog-actions"><button class="btn" id="dialog-cancel" type="button">Cancel</button><button class="btn primary" id="dialog-confirm" type="button">Continue</button></div>
+    <h3 id="dialog-title">请稍候</h3>
+    <p id="dialog-description">这是一个内容对话框示例。你可以使用它展示简短消息，或请用户作出选择。</p>
+    <div class="dialog-actions"><button class="btn" id="dialog-cancel" type="button">取消</button><button class="btn primary" id="dialog-confirm" type="button">继续</button></div>
   </section>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite">Action completed</div>
+<div class="toast" id="toast" role="status" aria-live="polite">操作已完成</div>
 <script>
 const toast = document.getElementById('toast');
 let toastTimer;
@@ -212,17 +212,17 @@ document.getElementById('toast-button').addEventListener('click', () => showToas
 const select = document.getElementById('sample-select');
 select.addEventListener('change', () => document.getElementById('select-value').textContent = '当前选择：' + select.value);
 document.querySelectorAll('input[name="theme"]').forEach(radio => radio.addEventListener('change', () => {
-  const names = {light:'Light theme',dark:'Dark theme',system:'Follow system'};
+  const names = {light:'浅色主题',dark:'深色主题',system:'跟随系统'};
   document.getElementById('radio-value').textContent = '当前选择：' + names[radio.value];
 }));
 const liveSwitch = document.getElementById('live-switch');
-liveSwitch.addEventListener('change', () => document.getElementById('switch-value').textContent = 'Live tile is ' + (liveSwitch.checked ? 'on.' : 'off.'));
+liveSwitch.addEventListener('change', () => document.getElementById('switch-value').textContent = '动态磁贴已' + (liveSwitch.checked ? '开启。' : '关闭。'));
 const volume = document.getElementById('volume');
 volume.addEventListener('input', () => document.getElementById('volume-value').textContent = volume.value);
 const tabCopy = {
-  overview: 'Overview content — a quick summary of this section.',
-  details: 'Details content — additional information and settings.',
-  about: 'About content — information about this sample.'
+  overview: '概览内容 — 当前部分的简要摘要。',
+  details: '详情内容 — 更多信息与设置。',
+  about: '关于内容 — 此示例的相关信息。'
 };
 document.querySelectorAll('[data-tab]').forEach(tab => tab.addEventListener('click', () => {
   document.querySelectorAll('[data-tab]').forEach(item => item.setAttribute('aria-selected', String(item === tab)));
@@ -234,7 +234,7 @@ const closeDialog = () => { backdrop.classList.remove('open'); backdrop.setAttri
 document.getElementById('dialog-open').addEventListener('click', openDialog);
 document.getElementById('dialog-open-secondary').addEventListener('click', openDialog);
 document.getElementById('dialog-cancel').addEventListener('click', closeDialog);
-document.getElementById('dialog-confirm').addEventListener('click', () => { closeDialog(); showToast('You selected Continue'); });
+document.getElementById('dialog-confirm').addEventListener('click', () => { closeDialog(); showToast('你选择了继续'); });
 backdrop.addEventListener('click', event => { if (event.target === backdrop) closeDialog(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && backdrop.classList.contains('open')) closeDialog(); });
 const links = [...document.querySelectorAll('.sidebar a')];
