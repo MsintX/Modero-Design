@@ -227,6 +227,32 @@ input[type="reset"],
   display:none!important;
   opacity:0!important;
 }
+
+/* Text inputs match the button shape and normal border; no focus outline. */
+.input-control,
+.textbox,
+.select{
+  border:2px solid #000!important;
+  border-radius:9px!important;
+  outline:none!important;
+  box-shadow:none!important;
+}
+.input-control:hover:not(:disabled),
+.textbox:hover:not(:disabled),
+.select:hover:not(:disabled){
+  border-color:#000!important;
+}
+.input-control:focus,
+.textbox:focus,
+.select:focus,
+.input-control:focus-visible,
+.textbox:focus-visible,
+.select:focus-visible{
+  border-color:#000!important;
+  outline:none!important;
+  box-shadow:none!important;
+}
+
 </style>
 </head>
 <body>
