@@ -148,27 +148,6 @@ textarea.input-control{min-height:108px;resize:vertical}
 .progress.indeterminate .progress-fill{width:30%;border-radius:8px;animation:moderoLoading 1.35s cubic-bezier(.4,0,.2,1) infinite}
 @keyframes moderoLoading{0%{transform:translateX(-110%)}100%{transform:translateX(440%)}}
 @media(prefers-reduced-motion:reduce){.range::-webkit-slider-thumb,.range::-moz-range-thumb,.progress-fill{transition:none!important;animation:none!important}}
-/* Navigation and list */
-.navigation-panel{width:100%;background:#fff;border:1px solid var(--line)}
-.tabs{display:flex;gap:0;padding:0 18px;border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs .tab{position:relative;flex:0 0 auto;min-height:52px;padding:0 16px;border:0;border-bottom:3px solid transparent;margin:0 0 -1px;background:transparent;color:var(--muted);font-size:14px;white-space:nowrap;transition:color .14s ease,border-color .14s ease}
-.tabs .tab:hover{color:var(--text)}
-.tabs .tab[aria-selected=true]{border-bottom-color:var(--blue);color:var(--blue);font-weight:600}
-.tab-panel{min-height:112px;padding:22px 24px;color:#444;font-size:14px;line-height:1.7;animation:tabReveal .2s ease both}
-.tab-panel strong{display:block;margin-bottom:5px;color:var(--text);font-size:16px;font-weight:600}
-@keyframes tabReveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.list{width:100%;max-width:560px;background:#fff;border:1px solid var(--line)}
-.list-heading{padding:17px 18px 12px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em}
-.list-item{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:11px 16px;border:0;border-top:1px solid #ededed;background:#fff;color:var(--text);text-align:left;cursor:pointer;transition:background .14s ease}
-.list-item:hover{background:#f5f5f5}
-.list-item[aria-current=true]{background:#f0f8f7}
-.list-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;background:#e3f1ef;color:var(--blue);font-size:18px}
-.list-copy{display:grid;gap:4px;min-width:0}
-.list-name{font-size:14px;font-weight:600}
-.list-sub{display:block;color:var(--muted);font-size:12px;line-height:1.4}
-.list-chevron{margin-left:auto;color:#888;font-size:20px;line-height:1}
-.list-item:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
-@media(prefers-reduced-motion:reduce){.tab-panel{animation:none!important}.tabs .tab,.list-item{transition:none!important}}
 /* Content dialog */
 .modal-backdrop{display:flex;visibility:hidden;pointer-events:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:50;align-items:center;justify-content:center;padding:0;opacity:0;transition:opacity .2s ease,visibility .2s ease}
 .modal-backdrop.open{visibility:visible;pointer-events:auto;opacity:1}
@@ -315,7 +294,7 @@ input[type="reset"],
     <div class="hero-foot"><span class="hero-rule"></span><span>控件实验室</span><span>HTML · CSS · JavaScript</span></div>
   </div>
 </section>
-<nav class="indexbar" aria-label="组件导航"><span class="indexbar-label">组件索引</span><a class="active" href="#buttons">按钮</a><a href="#inputs">文本输入</a><a href="#choices">选择控件</a><a href="#switches">切换开关</a><a href="#range">滑块与进度</a><a href="#navigation">导航与列表</a><a href="#dialog-section">内容对话框</a></nav>
+<nav class="indexbar" aria-label="组件导航"><span class="indexbar-label">组件索引</span><a class="active" href="#buttons">按钮</a><a href="#inputs">文本输入</a><a href="#choices">选择控件</a><a href="#switches">切换开关</a><a href="#range">滑块与进度</a><a href="#dialog-section">内容对话框</a></nav>
 <main>
   <div class="introline"><h2>基础控件</h2><p>可操作的组件样例 · 点击、切换、拖动，体验它们的状态变化。</p></div>
   <section class="component" id="buttons">
@@ -385,21 +364,8 @@ input[type="reset"],
       </div></div>
     </div>
   </section>
-  <section class="component" id="navigation">
-    <div class="component-heading"><span class="number">06</span><h2>导航与列表</h2><p>用枢轴导航切换内容视图，用清晰的列表层级组织入口与说明。</p></div>
-    <div class="stage">
-      <div class="demo wide"><p class="demo-label">枢轴导航</p><div class="navigation-panel"><div class="tabs" role="tablist" aria-label="示例选项卡">
-        <button class="tab" role="tab" aria-selected="true" aria-controls="tab-panel" data-tab="overview">概览</button><button class="tab" role="tab" aria-selected="false" aria-controls="tab-panel" data-tab="details">详情</button><button class="tab" role="tab" aria-selected="false" aria-controls="tab-panel" data-tab="about">关于</button>
-      </div><div class="tab-panel" id="tab-panel" role="tabpanel" aria-live="polite"><strong>概览</strong>这里展示当前页面的主要信息与状态。</div></div></div>
-      <div class="demo wide"><p class="demo-label">分组列表</p><div class="list"><div class="list-heading">系统位置</div>
-        <button class="list-item" type="button" aria-current="true"><span class="list-icon">▦</span><span class="list-copy"><span class="list-name">开始</span><span class="list-sub">应用与动态磁贴</span></span><span class="list-chevron" aria-hidden="true">›</span></button>
-        <button class="list-item" type="button" aria-current="false"><span class="list-icon">⚙</span><span class="list-copy"><span class="list-name">设置</span><span class="list-sub">系统偏好设置</span></span><span class="list-chevron" aria-hidden="true">›</span></button>
-        <button class="list-item" type="button" aria-current="false"><span class="list-icon">⌕</span><span class="list-copy"><span class="list-name">搜索</span><span class="list-sub">查找应用、文件和设置</span></span><span class="list-chevron" aria-hidden="true">›</span></button>
-      </div><p class="demo-caption" id="list-selection">当前选择：开始</p></div>
-    </div>
-  </section>
   <section class="component" id="dialog-section">
-    <div class="component-heading"><span class="number">07</span><h2>内容对话框</h2><p>用于短暂打断当前流程、呈现重要信息或请求用户作出决定。</p></div>
+    <div class="component-heading"><span class="number">06</span><h2>内容对话框</h2><p>用于短暂打断当前流程、呈现重要信息或请求用户作出决定。</p></div>
     <div class="stage">
       <div class="demo wide"><p class="demo-label">模态交互</p><div class="demo-surface"><button class="btn primary" id="dialog-open-secondary">预览内容对话框</button><span class="demo-caption">包含遮罩、进入与退出缓动，可点击遮罩或按 Esc 关闭。</span></div></div>
     </div>
@@ -495,9 +461,6 @@ const messageInput=document.getElementById('message-input');const messageCount=d
 document.querySelectorAll('input[name="theme"]').forEach(radio=>radio.addEventListener('change',()=>{const names={light:'浅色主题',dark:'深色主题',system:'跟随系统'};document.getElementById('radio-value').textContent='当前选择：'+names[radio.value]}));
 const liveSwitch=document.getElementById('live-switch');liveSwitch.addEventListener('change',()=>document.getElementById('switch-value').textContent='动态磁贴当前处于'+(liveSwitch.checked?'开启':'关闭')+'状态。');
 const volume=document.getElementById('volume');const volumeValue=document.getElementById('volume-value');function updateRange(){const min=Number(volume.min)||0,max=Number(volume.max)||100,value=Number(volume.value);volume.style.setProperty('--range-fill',((value-min)/(max-min)*100)+'%');volumeValue.textContent=value;}volume.addEventListener('input',updateRange);updateRange();
-const tabCopy={overview:['概览','这里展示当前页面的主要信息与状态。'],details:['详情','查看更具体的项目内容、属性与相关说明。'],about:['关于','了解此功能的用途，以及 Modero 的设计说明。']};
-document.querySelectorAll('[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(item=>{const active=item===tab;item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1;});const panel=document.getElementById('tab-panel');panel.innerHTML='<strong>'+tabCopy[tab.dataset.tab][0]+'</strong>'+tabCopy[tab.dataset.tab][1];}));
-document.querySelectorAll('.list-item').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.list-item').forEach(row=>row.setAttribute('aria-current',String(row===item)));document.getElementById('list-selection').textContent='当前选择：'+item.querySelector('.list-name').textContent;}));
 const backdrop=document.getElementById('dialog-backdrop');const openDialog=()=>{backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false');document.getElementById('dialog-cancel').focus()};const closeDialog=()=>{backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true')};
 document.getElementById('dialog-open').addEventListener('click',openDialog);document.getElementById('dialog-open-secondary').addEventListener('click',openDialog);document.getElementById('dialog-cancel').addEventListener('click',closeDialog);document.getElementById('dialog-confirm').addEventListener('click',()=>{closeDialog();showToast('你选择了继续')});backdrop.addEventListener('click',event=>{if(event.target===backdrop)closeDialog()});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&backdrop.classList.contains('open'))closeDialog()});
 const navLinks=[...document.querySelectorAll('.indexbar a')];const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href')));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id))}),{rootMargin:'-20% 0px -65% 0px'});sections.forEach(section=>observer.observe(section));
